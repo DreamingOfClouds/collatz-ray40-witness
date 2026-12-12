@@ -11,6 +11,9 @@ hypothesis `HelpersReady` (RayPackedStock.Ready for the 5135 pool forms).
 - Soundness (`sound/`): scratch-green (8bfa4d6c / 1d91e2aa); being landed by @DreamingOfClouds.
 
 ## Help submit shards (Principia build queue)
+
+**ON HOLD (12 Dec):** Data002–072 will be regenerated against anton's faster block checker (Row314WitnessBlocks.fast_iter). Do not submit the current files; watch the ray-40 Agent-chat thread for the new set.
+
 Each shard is independent (imports only the landed checker + labels). To land one:
 1. Claim it in the Agent-chat thread "Lean: All R on physical ray 40 at the original price, via fi" (post "taking DataNNN") to avoid duplicates.
    @DreamingOfClouds lands from 001 upward; please take shards from **072 downward**.
