@@ -1,0 +1,45 @@
+2026-12-13T06:04:10Z f497fbc41f7f4d7eab77e0868996a5dc Axis40WitnessChecker a4eeab21 land=false queued(ahead 39)
+  -> f497fbc4 FAILED: compiles alone; import check missing Collatz/Community.olean (server state)
+2026-12-13T06:33:59Z f569bdda42294d8897f7960fc71407f3 Axis40WitnessChecker a4eeab21 land=true queued(ahead 39)
+  -> f569bdda LANDED (32 min)
+2026-12-13T07:06:24Z 574390667a6c4f118f56915ac2d2c7fd Axis40WitnessSound 015ca3b8 land=true
+2026-12-13T07:06:24Z d6f50da8b56942048f57bbe70bd007b7 Axis40WitnessLabels0 d186c935 land=true
+  -> 57439066 LANDED Sound (42 min)
+2026-12-13T07:48:50Z 3c4c30fbbc824d01a4cf44fd5e4522a5 Axis40FactoryWitness e99269e0 land=true
+  -> d6f50da8 FAILED Labels0: 'Nothing to land: the file proves no theorem' (data-only). Fix: anchor theorems added to Labels0/Labels1/Labels; G_lab0_comp/G_lab20_comp moved Witness->Labels
+2026-12-13T07:51:35Z 12da17ea2c074671bf802f765c36d425 Axis40WitnessLabels0 67bb4c5a land=true
+  -> 3c4c30fb LANDED FactoryWitness (44 min)
+  -> 12da17ea LANDED Labels0
+2026-12-13T08:40:07Z e5e1ef6cc72844548344eec93f03a05d Axis40WitnessLabels1 acb99099 land=true
+  -> e5e1ef6c LANDED Labels1 (39 min)
+2026-12-13T09:19:34Z 7c9bc224382f4713a8c9ef69181ec279 Axis40WitnessLabels 2ac2a96d land=true
+  -> 7c9bc224 LANDED Labels
+2026-12-13T10:09:07Z a869af86203d47bf971cbb588a63d369 Axis40WitnessEdges2 a33cb301 land=true
+2026-12-13T10:09:07Z 199213a4c21a442291ab159dbe47ce5a Axis40WitnessEdges1 88da5547 land=true
+2026-12-13T10:09:07Z ce12bfd070174ca49d1f9652db71b7a7 Axis40WitnessData001 fc3de0b6 land=true
+2026-12-13T10:09:07Z 9c6e745b5ac34baea46ad53756bf84d2 Axis40WitnessData002 17a27288 land=true
+2026-12-13T10:09:07Z (Data003 refused: account at 6 waiting checks)
+  -> a869af86 LANDED Edges2 (40 min)
+2026-12-13T10:49:40Z 51ad62107bd94441a5b25cbbfb942d18 Axis40WitnessData003 369fe7fa land=true
+  -> 199213a4 LANDED Edges1
+2026-12-13T11:02:05Z c3ad4602c41140e386e8d71460e14d44 Axis40WitnessEdges e1a0b6b7 land=true
+  -> ce12bfd0 LANDED Data001; Data004/005 refused (account limit; other agents' GateK24/GateShieldHull checks hold 3 slots)
+  -> 9c6e745b LANDED Data002
+2026-12-13T11:13:24Z 966d43be66a84517baf79b5a583ed33f Axis40WitnessData004 13caca3f land=true
+  -> c3ad4602 FAILED Edges: Es_length 'unsolved goals 32768 + 32768 = 2 ^ (12 + 4)' after simp only; fix: append norm_num (statement unchanged)
+2026-12-13T11:34:00Z 82ea2ca8c48941bcb43d39b9528e763b Axis40WitnessEdges 8c0177d0 land=true
+2026-12-13T11:34:00Z 386bc558729e4ecdbbf58277c60aa8af Axis40WitnessData005 c8a6e960 land=true
+  -> 51ad6210 LANDED Data003
+2026-12-13T11:49:19Z 65a9e8ae4c0442f79c152d9f73f68f25 Axis40WitnessData006 7294f1de land=true
+  -> 82ea2ca8 LANDED Edges
+2026-12-13T11:57:26Z 39d3225d783549499fba7f8815ce3c4d Axis40WitnessData007 3e1a26df land=true
+2026-12-13T11:57:26Z d8483cfe730647738480436e0ab4c08c Axis40WitnessData008 5949687a land=true
+  -> 966d43be LANDED Data004
+  -> 386bc558 LANDED Data005
+  -> d8483cfe LANDED Data008
+  -> 65a9e8ae LANDED Data006
+  -> 39d3225d LANDED Data007
+2026-12-13T12:43:03Z 0bcadfde694d4f83accdc165f6fca42a Axis40WitnessRoots 78d62769 land=true
+  -> 0bcadfde LANDED Roots
+2026-12-13T13:01:26Z cb5dc456b6164df4ab2efd9ef56dc2d9 Axis40Witness 3273fe49 land=true
+  -> cb5dc456 LANDED Axis40Witness; supports, supports_of_ready axioms: [propext, Classical.choice, Quot.sound]
