@@ -1,0 +1,38 @@
+# v_ou3.txt (agent OU3): check outputs for hull cylinder 295/2^9 (gate 591 mod 2^10), ray pool BA.tsv
+## leaf/witness pairing (ml_ou3 = l_b* in batch order, mw_ou3 = w_b* in batch order)
+pair 92158 92158 mismatch 0
+## exact tiling: ou3_tile.py
+tiling ok: 295/2^9 (units 524288 ) and its 16 children mod 2^13; run-cylinders 25 raw leaf lines 92158 distinct leaves 92158 leaves above their run-cylinder 0 max depth 37
+## verify_sub.py BA.lab mw_ou3.txt 1 J 3 (SAMPLE 1 = every leaf)
+worker 0/3 verified leaves 30720 (cyl56 0, sampled old 30720) hops 292780 of total leaves 92158
+worker 1/3 verified leaves 30719 (cyl56 0, sampled old 30719) hops 292880 of total leaves 92158
+worker 2/3 verified leaves 30719 (cyl56 0, sampled old 30719) hops 295533 of total leaves 92158
+## used.py on the union + recheck.py u_ou3.tsv 275468545810 220150628352
+used_labels 37778 used_components 15550 used_helpers 31614 labels 386431 max_label_bits 78 max_k 49
+rechecked 31614 kinds {'I': 31328, 'D': 286} failures 0
+## per child t = r mod 2^13: leaves | used.py | recheck.py
+13_1319 leaves 2901 | used_labels 5905 used_components 2680 used_helpers 5365 labels 386431 max_label_bits 78 max_k 49 | rechecked 5365 kinds {'I': 5331, 'D': 34} failures 0
+13_1831 leaves 3912 | used_labels 8018 used_components 3611 used_helpers 6682 labels 386431 max_label_bits 78 max_k 49 | rechecked 6682 kinds {'I': 6644, 'D': 38} failures 0
+13_2343 leaves 5553 | used_labels 9706 used_components 4315 used_helpers 8512 labels 386431 max_label_bits 78 max_k 49 | rechecked 8512 kinds {'I': 8460, 'D': 52} failures 0
+13_2855 leaves 3775 | used_labels 7287 used_components 3258 used_helpers 6459 labels 386431 max_label_bits 78 max_k 49 | rechecked 6459 kinds {'I': 6423, 'D': 36} failures 0
+13_295 leaves 4038 | used_labels 8406 used_components 3779 used_helpers 7137 labels 386431 max_label_bits 78 max_k 49 | rechecked 7137 kinds {'I': 7092, 'D': 45} failures 0
+13_3367 leaves 5525 | used_labels 9090 used_components 4022 used_helpers 8259 labels 386431 max_label_bits 78 max_k 49 | rechecked 8259 kinds {'I': 8212, 'D': 47} failures 0
+13_3879 leaves 6482 | used_labels 10336 used_components 4573 used_helpers 9244 labels 386431 max_label_bits 78 max_k 49 | rechecked 9244 kinds {'I': 9188, 'D': 56} failures 0
+13_4391 leaves 5297 | used_labels 9502 used_components 4216 used_helpers 8352 labels 386431 max_label_bits 78 max_k 49 | rechecked 8352 kinds {'I': 8301, 'D': 51} failures 0
+13_4903 leaves 6807 | used_labels 10642 used_components 4710 used_helpers 9789 labels 386431 max_label_bits 78 max_k 49 | rechecked 9789 kinds {'I': 9731, 'D': 58} failures 0
+13_5415 leaves 7171 | used_labels 11102 used_components 4892 used_helpers 10285 labels 386431 max_label_bits 78 max_k 49 | rechecked 10285 kinds {'I': 10227, 'D': 58} failures 0
+13_5927 leaves 7302 | used_labels 11329 used_components 4977 used_helpers 10220 labels 386431 max_label_bits 78 max_k 49 | rechecked 10220 kinds {'I': 10168, 'D': 52} failures 0
+13_6439 leaves 4995 | used_labels 9498 used_components 4224 used_helpers 8135 labels 386431 max_label_bits 78 max_k 49 | rechecked 8135 kinds {'I': 8084, 'D': 51} failures 0
+13_6951 leaves 5263 | used_labels 9310 used_components 4149 used_helpers 8046 labels 386431 max_label_bits 78 max_k 49 | rechecked 8046 kinds {'I': 7992, 'D': 54} failures 0
+13_7463 leaves 4543 | used_labels 8305 used_components 3711 used_helpers 7623 labels 386431 max_label_bits 78 max_k 49 | rechecked 7623 kinds {'I': 7581, 'D': 42} failures 0
+13_7975 leaves 8783 | used_labels 11357 used_components 4983 used_helpers 10171 labels 386431 max_label_bits 78 max_k 49 | rechecked 10171 kinds {'I': 10098, 'D': 73} failures 0
+13_807 leaves 9811 | used_labels 13058 used_components 5719 used_helpers 13117 labels 386431 max_label_bits 78 max_k 49 | rechecked 13117 kinds {'I': 13041, 'D': 76} failures 0
+## negative controls
+verify_sub, first leaf of b0_0 unmutated: worker 0/1 verified leaves 1 (cyl56 0, sampled old 1) hops 10 of total leaves 1
+verify_sub, first chain hop field 3 +1: AssertionError: (295, 25, 206501, 2)
+recheck, first 2 helpers: rechecked 2 kinds {'I': 2} failures 0
+recheck, X+2304 on helper 1: rechecked 2 kinds {'I': 2} failures 1
+## pilot: fresh child pool B'_all(A',S') for 295/2^13, A'=65219903909650, S'=1803473947459584 (child coords, run '0 0'), not used
+F295.tsv helpers 629395 labels 789749 comps 234610
+CYL 0 0 leaves 4513 missing 0 nodes 9025 secs 109.42 hist: 8:5 9:17 10:131 11:551 12:1294 13:1505 14:711 15:195 16:74 17:19 18:9 19:2
+END 109.56s

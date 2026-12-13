@@ -208,3 +208,63 @@ As in §OU, the forests are ray-level (ray labels, prefix-restricted to the cyli
   - `cyl_ou2.tsv.gz` gives, per hull cylinder, units, leaves, max/min depth and runs. `u_ou2.tsv.gz` holds the used helpers with provenance. `v_ou2.txt` holds the check outputs.
   - Re-check with `python3 -I lr/ou2_tile.py lr/ODDU/ou2 ghrepo/sieve/hull_oddu.tsv OUT`. BA.lab is not stored (regenerate as in §OU).
 - **Ops.** About 33 CPU-min (summed user time): forests 31, checks 1. At most 3 fx5 processes, all under `nice -n 15` and `timeout`, with every call under 170 s wall. No background processes. Memory per fx5 is about 1 GB by allocation (57 levels × 386k labels × 44 B; RSS not measured).
+
+## §OU3 (agent OU3, 13 Dec): 295/2^9 (gate 591 mod 2^10) closed; the whole odd-u branch closes at the original price
+Computed, exact integers, own code (`python3 -I`), price e = 30, same ray-level pool BA.tsv (sha256 7aad7e2f…, labels regenerated: 386,431 in 132,258 components, sha256 576de019…). Nothing is Lean-checked. No posts, no parts, no Lean. None of the open 591 Lean parts (lean-d9732f5ca70e, lean-57f0d4c6fb32, lean-e7d5f2a0e317, …) was used or touched.
+
+**TL;DR.** 295/2^9 closed: **92,158 leaves, max depth 37, 524,288 units = 100% of the 591 Shield mass (20.60% of the odd-u Shield mass).** With LR + OU + OU2: **all 865 hull cylinders closed, 2,545,257 / 2,545,257 units, 395,462 leaves, max depth 56 (OU2's 7679012/2^24).**
+- **Pool.** Ray pool only. Per-child fresh pools (AC §2) were allowed but not needed. Pilot on 295/2^13: the ray pool closed it with 4,038 leaves, depth ≤ 29, in 44 s. The fresh pool B'_all(A', S') (629,395 helpers, 789,749 labels) needed 4,513 leaves, child depth ≤ 19 (= ray depth 32), in 109 s. So this is "B'_all(A, S) closes" on the ray pool, not only "adaptive B'_all closes".
+- **Checks, 0 failures.**
+  - verify_sub (SAMPLE 1, 3 workers) on every leaf chain: 92,158 leaves, 881,193 hops.
+  - Exact tiling of 295/2^9 and of each of its 16 children mod 2^13 (`lr/ou3_tile.py`, the same test as `ou2_tile.py`). Every leaf is at depth ≥ 19, so none sits above its run-cylinder, and no leaf is duplicated.
+  - Full Fit re-price (recheck.py against the ray (A, S)): union 31,614 used helpers (31,328 I / 286 D, 534 receipts in 84 books/gates), and separately each child's own used.py set (5,365–13,117 helpers each).
+  - The stored leaf files and witness "L res d" lines pair one-to-one in order: 92,158 each, 0 mismatches.
+  - Negative controls: one mutated chain hop makes verify_sub fail; X+2304 on one helper gives recheck failures 1.
+  - No residue was OPEN at LIMIT 56, so no deep reruns were needed. Max depth 37 < LIMIT.
+- **Depth histogram:** 19:1 20:9 21:80 22:441 23:2400 24:8174 25:17139 26:21975 27:17789 28:10796 29:5773 30:3244 31:1872 32:1249 33:699 34:349 35:126 36:38 37:4.
+
+| child (t mod 2^13) | units | leaves | max depth | used helpers (I/D) | re-price | runs |
+|---|---|---|---|---|---|---|
+| 807 | 32,768 | **9,811** | **37** | 13,117 (13041/76) | 0 fail | 1 |
+| 7975 | 32,768 | 8,783 | 36 | 10,171 (10098/73) | 0 fail | 1 |
+| 5927 | 32,768 | 7,302 | 33 | 10,220 (10168/52) | 0 fail | 4 mod 2^15 |
+| 5415 | 32,768 | 7,171 | 35 | 10,285 (10227/58) | 0 fail | 4 mod 2^15 |
+| 4903 | 32,768 | 6,807 | 34 | 9,789 (9731/58) | 0 fail | 4 mod 2^15 |
+| 3879 | 32,768 | 6,482 | 36 | 9,244 (9188/56) | 0 fail | 1 |
+| 2343 | 32,768 | 5,553 | 32 | 8,512 (8460/52) | 0 fail | 1 |
+| 3367 | 32,768 | 5,525 | 33 | 8,259 (8212/47) | 0 fail | 1 |
+| 4391 | 32,768 | 5,297 | 31 | 8,352 (8301/51) | 0 fail | 1 |
+| 6951 | 32,768 | 5,263 | 35 | 8,046 (7992/54) | 0 fail | 1 |
+| 6439 | 32,768 | 4,995 | 31 | 8,135 (8084/51) | 0 fail | 1 |
+| 7463 | 32,768 | 4,543 | 32 | 7,623 (7581/42) | 0 fail | 1 |
+| 295 | 32,768 | 4,038 | 29 | 7,137 (7092/45) | 0 fail | 1 (pilot) |
+| 1831 | 32,768 | 3,912 | 32 | 6,682 (6644/38) | 0 fail | 1 |
+| 2855 | 32,768 | 3,775 | 34 | 6,459 (6423/36) | 0 fail | 1 |
+| 1319 | 32,768 | 2,901 | 36 | 5,365 (5331/34) | 0 fail | 1 |
+
+- **Hardest children.**
+  - 807/2^13 is the largest at 9,811 leaves, 119 s in one fx5 run. It holds all 4 depth-37 leaves (t ≡ 54104269607, 122823746343, 37964587815, 106684064551 mod 2^37) and 28 of the 38 depth-36 leaves.
+  - The other depth-36 leaves are in 3879 (6), 1319 (2) and 7975 (2).
+  - Depth 37 against LR's 8-point ds max of 26 is a forest-over-ds gap of 11 (§OU: 52 vs 27; §OU2: 56 at a = 24). Leaves per 1,000 units: 175.8 for the whole cylinder, against 168.5 for 703/2^11, so it is not anomalous.
+- **Precise statement (Computed; not Lean-checked).** Let B(t) = 275468545810 + 220150628352·t be the odd-u branch of gate b6561_3297[16].
+  - Hull premise: Shield(B t) ⇒ t lies in one of the 865 cylinders of ghrepo/sieve/hull_oddu.tsv. That file is a superset hull with no 3-adic rows, and we did not re-derive it.
+  - Each of the 865 cylinders is exactly tiled (the other 864 rest on the §LR, §OU and §OU2 records and were not re-run here) by fx4/fx5 leaves of the single ray pool B'_all(275468545810, 220150628352) (BA.tsv). Every leaf chain passes verify_sub, and every used helper passes the full Fit at e = 30 against the ray (A, S) with a matched catalogue receipt.
+  - Hence, assuming H_sound (AC §0: FactoryWitness soundness for Fit-priced helpers, as already used for k24), ∀ t, Shield(B t) → Supports old (B t) (old (B t)).
+  - So the whole odd-u branch leaves `Remaining` by the direct pay route (§3) at the original price, with no fresh or adaptive pools.
+  - Lean-size caveat: per-child used sets of 5.4k–13.1k helpers with 2.7k–5.7k used components (indicative `used.py` counts, as in §OU). Most children exceed the 4,096-component shard format and need the Edges-table route.
+- **Union over all 865 cylinders:** 395,462 leaves. 79,901 distinct used helpers (the union of the per-run used.py sets, not a canonical minimum) and 544 receipts. OU3's 534 receipts all lie within OU2's 544.
+- **Tool.** `lr/ou3.py` is `ou2.py` with the queue set to the 16 children mod 2^13 (temp dir lr/OU3tmp). Its parameters were LIMIT 56 and WALL 125/140 s, with up to 3 fx5 processes per batch, in 6 batches (b0 is the pilot).
+  - Three children (4903, 5415, 5927) hit the wall with more than 3,000 nodes and were split 4 ways mod 2^15 (999–2,375 leaves each). 2343 was aborted at 1,312 nodes, requeued, and closed in one run.
+- **Data** (`lr/ODDU/ou3/`, gzipped, 11 MB):
+  - `l_/w_/o_/c_/e_b<k>_<p>.txt.gz` are the batch leaves, witnesses, fx5 logs, cylinder lists and stderr (empty). `res.tsv.gz` maps run-cylinder to batch, and `batches.txt.gz` lists the batches.
+  - `cyl_ou3.tsv.gz` gives, per cylinder (295/9 and the 16 children), units, leaves, max/min depth and runs.
+  - `u_ou3.tsv.gz` is the union's used helpers with provenance, and `u_13_<r>.tsv.gz` holds each child's own set.
+  - `v_ou3.txt` holds all check outputs, including the negative controls and the fresh-pool pilot. `o_pilot_fresh_13_295.txt.gz` is the pilot's fx5 log; the fresh pool itself is regenerable with `bprime_all.py` at (A', S') = (65219903909650, 1803473947459584).
+  - Re-check with `python3 -I lr/ou3_tile.py lr/ODDU/ou3 ghrepo/sieve/hull_oddu.tsv OUT`. This was run on the stored gz copy and its output is identical to the temp-dir run. The concatenated stored witnesses and leaves hash equal to the checked merges (sha256 d0c08638… and c7191017…). BA.lab is not stored (regenerate as in §OU).
+- **Path scan** (home and tmp path prefixes, user name, scratch and clone dir names, as in §OU2) over lr/ODDU/ou3 (plain and gz), this section, ou3.py and ou3_tile.py: 0 hits.
+- **Ops.** About 31 CPU-min (summed): forests 22 (including about 4 min lost to the wall aborts), fresh-pool pilot 2.5, checks about 6 (including a wasted first per-child `used.py` pass of about 1 min). At most 3 processes, every call under 170 s wall, and no background processes.
+  - All fx5, verify_sub, used.py, recheck and tiling runs were under `nice -n 15` and `timeout`.
+  - **Not** under nice/timeout: the negative-control verify_sub/recheck runs on 1–2 leaves or helpers (run twice), `ou3.py init`, and the small inline Python helpers (pairing, split, histogram, union stats). Each took under a few seconds.
+  - The fresh-pool `lab.py` ran under nice but without its own timeout. It was inside the same 170 s call.
+  - The regenerated plain BA.tsv/BA.lab were deleted after use, so lr/ODDU stays gzipped.
+  - Removing the corrupt sparse split directory `lr/OU3tmp/pc` was denied by a safety check. It and `lr/OU3tmp/pc2` remain, and both are temp only. Two scripting slips cost nothing durable. A zsh no-word-split loop produced empty merges, and was redone with bash. A witness splitter re-opened its files on every leaf, which made the per-child files sparse; this was caught by line counts and redone in `pc3/`. All reported per-child numbers are from the corrected split.
