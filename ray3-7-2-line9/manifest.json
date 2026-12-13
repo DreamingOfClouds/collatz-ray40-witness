@@ -1,0 +1,129 @@
+{
+ "A": 83382330748690,
+ "S": 190210142896128,
+ "v2S": 30,
+ "helpers": 844243,
+ "helper_source": "gen(dg=0,umax=99)",
+ "labels": 1097880,
+ "components": 343155,
+ "labels_sha": "9a550425c38acd2cf0f4a4538a0dc023f07cadff44039a47d891f28a455aa316",
+ "R1": 75,
+ "leaves": 5567,
+ "missing": 0,
+ "verdict": "CLOSED",
+ "leaves_rd_sha": "ef14bb16a04eea2f9a19cd4973bbb87cf110934c12ce6ef8f58936c8e019a540",
+ "wit_sha": "d360f70f36b5b5ade8221edaab62c26cb8ed9b16a1c81a574dcb4ed57b4e8db0",
+ "used_labels": 8323,
+ "used_components": 3313,
+ "used_helpers": 7520,
+ "used_helper_kinds": {
+  "I": 7474,
+  "D": 46
+ },
+ "used_helpers_sha": "49a99f5e3d415b3684ce269ad6e4f23467e76f03b10e789baa8ff284a8a8fbb4",
+ "rd": [
+  [
+   0,
+   1,
+   0
+  ],
+  [
+   1,
+   2,
+   0
+  ],
+  [
+   2,
+   4,
+   0
+  ],
+  [
+   3,
+   8,
+   0
+  ],
+  [
+   4,
+   16,
+   0
+  ],
+  [
+   5,
+   32,
+   0
+  ],
+  [
+   6,
+   63,
+   1
+  ],
+  [
+   7,
+   123,
+   3
+  ],
+  [
+   8,
+   237,
+   9
+  ],
+  [
+   9,
+   446,
+   28
+  ],
+  [
+   10,
+   807,
+   85
+  ],
+  [
+   11,
+   1286,
+   328
+  ],
+  [
+   12,
+   1472,
+   1100
+  ],
+  [
+   13,
+   846,
+   2098
+  ],
+  [
+   14,
+   199,
+   1493
+  ],
+  [
+   15,
+   23,
+   375
+  ],
+  [
+   16,
+   1,
+   45
+  ],
+  [
+   17,
+   0,
+   2
+  ]
+ ],
+ "pruned": {
+  "labels": 8323,
+  "components": 3313,
+  "R1": 28
+ },
+ "t_shards": 0.4,
+ "shards": {
+  "Ray3x7x2Line9WitnessChecker.lean": "dccdf9d9c1061579645059169e85ebd665d44bfa0c82957f20e14c8cf4542c65",
+  "Ray3x7x2Line9WitnessData001.lean": "6121fdfbd4611e510482f119869bca237a2a1863cc1fc92bdf8e914c4900eff0",
+  "Ray3x7x2Line9WitnessLabels.lean": "d18e0af0f1bcc90b30ca7c8fa8cad61dcc37935250e7871962a7da48e2a08cfc",
+  "Ray3x7x2Line9WitnessRoots.lean": "35931e84c9979971ffc6fa123bd58da1d0e5c371f8baf855a2a31c9e24736a72"
+ },
+ "shard_manifest_sha": "1e1cfbe6b8e18783a7090b4a3492a241b64a798ed4979c547208c23634633ac7"
+}
