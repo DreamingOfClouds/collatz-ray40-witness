@@ -1,0 +1,12 @@
+{
+ "A": 2366899515154,
+ "S": 7044820107264,
+ "helpers": 23698,
+ "comps_used_full": 4875,
+ "labels": 25508,
+ "components": 4875,
+ "labels_sha": "c8173b5b12261cfeb2f4b57fa74b3d64ecef52c4eaf98386adb280d9805dc51b",
+ "chainfiles": [
+  "k24/sieved/s_rw.txt"
+ ]
+}

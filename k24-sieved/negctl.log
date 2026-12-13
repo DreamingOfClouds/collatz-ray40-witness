@@ -1,0 +1,24 @@
+== positive
+OK hull r*=25 mod 27, cyl 105 | chain 5050 off 691 | off avoid hull, exact tiling, wit L-lines match
+OK hull r*=25 mod 27, cyl 105 | chain 4815 off 0 | off avoid hull, exact tiling
+== neg1 sieved: one chain leaf moved into off.tsv (must FAIL: off leaf meets hull)
+FAIL off leaf meets hull: 10112 18
+rc 1
+== neg2 sieved: one off leaf dropped (must FAIL: Kraft)
+FAIL Kraft sum 255/256
+rc 1
+== neg3 sub-ray: one leaf dropped (must FAIL: Kraft)
+FAIL Kraft sum 32767/32768
+rc 1
+== neg4 one hop corrupted (u -> u+1) in first ~2000 lines (whole blocks) of k24/sieved/f/wit_sieved.txt (must FAIL)
+rc 1 AssertionError: (10112, 18, 13361, 11)
+verified leaves 201 hops 1808 R1 11
+== neg4 one hop corrupted (u -> u+1) in first ~2000 lines (whole blocks) of k24/sieved/sub/M/wit.txt (must FAIL)
+rc 1 AssertionError: (0, 15, 4171, 39)
+verified leaves 235 hops 1769 R1 39
+== neg5 one used helper X -> X+2304 in k24/sieved/fin/used_helpers.tsv (must report 1 failure)
+rechecked 10105 kinds {'I': 10052, 'D': 53} failures 1
+rc 1
+== neg5 one used helper X -> X+2304 in k24/sieved/sub/M/used_helpers.tsv (must report 1 failure)
+rechecked 7409 kinds {'I': 7368, 'D': 41} failures 1
+rc 1

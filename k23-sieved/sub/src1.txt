@@ -1,0 +1,13 @@
+sub/full sub/a1 6 0 310 6 0
+sub/full sub/a1 6 5 375 6 5
+sub/full sub/a1 6 10 290 6 10
+sub/full sub/a1 6 15 1303 6 15
+sub/full sub/a1 6 20 223 6 20
+sub/full sub/a1 6 25 255 6 25
+sub/full sub/a1 6 30 195 6 30
+sub/full sub/a1 6 35 367 6 35
+sub/full sub/a1 6 40 236 6 40
+sub/full sub/a1 6 45 410 6 45
+sub/full sub/a1 6 50 163 6 50
+sub/full sub/a1 6 55 406 6 55
+sub/full sub/a1 6 60 275 6 60

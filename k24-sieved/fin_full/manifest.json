@@ -1,0 +1,25 @@
+{
+ "A": 2366899515154,
+ "S": 7044820107264,
+ "v2S": 30,
+ "helpers": 802329,
+ "helper_source": "gen(dg=0,umax=99)",
+ "labels": 1084992,
+ "components": 358520,
+ "labels_sha": "b5ac04930c508775e4621d59b011ef928d370cbb99e2857fb7fe453e539fc802",
+ "R1": 11,
+ "leaves": 5050,
+ "missing": 0,
+ "verdict": "CLOSED",
+ "leaves_rd_sha": "1e105fa16e7b276cdcff16c47b506697f1d3e8f3d09d286a840860d1b72ce5e5",
+ "wit_sha": "72733c5ebf62c7a77af6f6b826a5191bb657e84afd858d9457aa815b79f38203",
+ "used_labels": 11228,
+ "used_components": 4875,
+ "used_helpers": 10105,
+ "used_helper_kinds": {
+  "I": 10052,
+  "D": 53
+ },
+ "used_helpers_sha": "2540c62ca9edc3aa6982a6345d05463eb92a772dbed5e6684e2d29ac8f4b2315",
+ "rd": null
+}

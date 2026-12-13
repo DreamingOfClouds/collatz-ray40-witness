@@ -1,0 +1,2 @@
+R1 39 leaves 30 missing 0 nodes 65
+hist: 8:1 9:2 10:3 11:3 12:10 13:5 14:6
