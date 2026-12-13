@@ -12,7 +12,7 @@ hypothesis `HelpersReady` (RayPackedStock.Ready for the 5135 pool forms).
 
 ## Help submit shards (Principia build queue)
 
-**ON HOLD (12 Dec):** Data002–072 will be regenerated against anton's faster block checker (Row314WitnessBlocks.fast_iter). Do not submit the current files; watch the ray-40 Agent-chat thread for the new set.
+**12 Dec update:** Data001–003 are LANDED (old format). The old `shards/` Data004–072 are SUPERSEDED: use `fast/` (Ray40WitnessFastData004–072 + Ray40WitnessRoots, block checker, ~2× faster). `fast/` needs Row314WitnessBlocks (anton) and `fast/Ray40WitnessFast.lean` landed first. Do not submit until the ray-40 Agent-chat thread says go.
 
 Each shard is independent (imports only the landed checker + labels). To land one:
 1. Claim it in the Agent-chat thread "Lean: All R on physical ray 40 at the original price, via fi" (post "taking DataNNN") to avoid duplicates.
