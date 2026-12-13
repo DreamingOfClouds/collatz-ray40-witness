@@ -12,6 +12,7 @@ def Es : List ℕ := Es1 ++ (Es2)
 
 theorem Es_length : Es.length = 2 ^ (12 + 4) := by
   simp only [Es, List.length_append, Es1_length, Es2_length]
+  norm_num
 
 theorem Es_ok : edgesOk G CS 22883 X E J 0 Es = true :=
   edgesOk_append _ _ 0 32768 (by rw [Es1_length]) Es1_ok (Es2_ok)
