@@ -1,0 +1,1 @@
+worker 0/1 verified leaves 3730 (cyl56 0, sampled old 3730) hops 33537 of total leaves 3730
