@@ -121,3 +121,43 @@ Work dir: `collatz/lr/` (scripts `cyl.sh`, `tile.py`, `used.py`; data in `lr/ODD
   - It auto-backgrounded the garbled fx4 batch after 180 s.
   - Both ran under timeout and were waited on or killed. After that, every run was split to stay under 170 s.
 - **Disk.** lr/ODDU is 7.6 MB, all gzipped. The pool regenerates in 3 s with `ghrepo/bprime-all/bprime_all.py ruleR/src/Collatz/Community/Ledger 275468545810 220150628352`, and labels with `conn/lab.py`.
+
+## §OU (agent OU, 13 Dec): the 19 remaining heavy cylinders and 703/2^11, all closed
+Computed, exact integers, own code (`python3 -I`), price e = 30, same ray-level pool BA.tsv (sha256 7aad7e2f…, regenerated labels: 386,431 in 132,258 components, sha256 576de019…). Nothing is Lean-checked. No posts, no parts, no Lean.
+The forests are ray-level (ray labels, fx4 prefix-restricted to the cylinder, helpers re-priced against the ray (A, S)), so they need no inheritance; AC Lemma 2 matters only when restating a result in child coordinates (helpers transported to (X+Yr, Y·2^d)). No fresh per-child pool was needed.
+
+**TL;DR.** All 20 cylinders closed: 116,484 leaves, 720,896 units (28.32%). With LR's 8: **28 cylinders, 1,638,400 / 2,545,257 = 64.37% of the odd-u Shield mass** (= 81.07% of the non-591 mass 2,020,969). All 28 use 47,677 distinct helpers and 534 receipts.
+- Every leaf chain passed verify_sub (SAMPLE 1). Every tiling is exact (merged children against the parent cylinder). Every used helper was re-priced with the full Fit against the ray (A, S) by recheck.py: 0 failures.
+- **Open, excluding 591/2^9:** the 836 hull cylinders with a ≥ 15, i.e. 382,569 units = 15.03% of the odd-u Shield mass (none run; counts re-summed from hull_oddu.tsv: 865 rows, 2,545,257 units, 29 with a ≤ 14).
+- **Skipped:** 295/2^9 (gate 591 mod 2^10), 524,288 units = 20.60%, held or open by others.
+
+| cylinder (t mod 2^a) | gate t | A' | S' | mass (% of odd Shield) | ds max (8 pts) | forest | leaves | max depth | used helpers (I/D) | re-price |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 703 / 2^11 | 1407 mod 2^12 | 155041360277266 | 450868486864896 | 5.150 | 25 | CLOSED (8 runs mod 2^14) | 22,091 | 38 | 16,811 (16680/131) | 0 fail |
+| 470 / 2^12 | 941 mod 2^13 | 103746263871250 | 901736973729792 | 2.575 | 26 | CLOSED (4 runs mod 2^14) | 6,774 | 33 | 8,378 (8313/65) | 0 fail |
+| 2130 / 2^12 | 4261 mod 2^13 | 469196306935570 | 901736973729792 | 2.575 | 25 | CLOSED | 5,795 | 31 | 7,296 (7248/48) | 0 fail |
+| 2231 / 2^12 | 4463 mod 2^13 | 491431520399122 | 901736973729792 | 2.575 | 25 | CLOSED | 5,739 | 29 | 8,247 (8177/70) | 0 fail |
+| 2354 / 2^12 | 4709 mod 2^13 | 518510047686418 | 901736973729792 | 2.575 | 27 | CLOSED (4 runs mod 2^14) | 5,691 | 32 | 8,229 (8171/58) | 0 fail |
+| 2699 / 2^12 | 5399 mod 2^13 | 594462014467858 | 901736973729792 | 2.575 | 28 | CLOSED (4 runs mod 2^14) | 17,987 | 37 | 13,664 (13561/103) | 0 fail |
+| 4774 / 2^13 | 9549 mod 2^14 | 1051274568298258 | 1803473947459584 | 1.287 | 27 | CLOSED | 4,503 | 37 | 8,676 (8627/49) | 0 fail |
+| 5396 / 2^13 | 10793 mod 2^14 | 1188208259133202 | 1803473947459584 | 1.287 | 27 | CLOSED (1 run + 10 deep reruns) | 21,635 | 52 | 8,014 (7948/66) | 0 fail |
+| 619 / 2^14 | 1239 mod 2^15 | 136548707495698 | 3606947894919168 | 0.644 | 23 | CLOSED | 440 | 28 | 1,340 (1331/9) | 0 fail |
+| 2387 / 2^14 | 4775 mod 2^15 | 525775018422034 | 3606947894919168 | 0.644 | 24 | CLOSED | 1,116 | 28 | 3,087 (3073/14) | 0 fail |
+| 4253 / 2^14 | 8507 mod 2^15 | 936576090926866 | 3606947894919168 | 0.644 | 25 | CLOSED | 875 | 30 | 2,437 (2430/7) | 0 fail |
+| 5186 / 2^14 | 10373 mod 2^15 | 1141976627179282 | 3606947894919168 | 0.644 | 27 | CLOSED | 1,001 | 29 | 2,221 (2208/13) | 0 fail |
+| 6119 / 2^14 | 12239 mod 2^15 | 1347377163431698 | 3606947894919168 | 0.644 | 26 | CLOSED | 2,526 | 32 | 5,501 (5472/29) | 0 fail |
+| 7367 / 2^14 | 14735 mod 2^15 | 1622125147614994 | 3606947894919168 | 0.644 | 28 | CLOSED | 1,553 | 30 | 4,007 (3982/25) | 0 fail |
+| 8065 / 2^14 | 16131 mod 2^15 | 1775790286204690 | 3606947894919168 | 0.644 | 26 | CLOSED | 2,502 | 31 | 5,751 (5711/40) | 0 fail |
+| 9332 / 2^14 | 18665 mod 2^15 | 2054721132326674 | 3606947894919168 | 0.644 | 27 | CLOSED | 3,838 | 33 | 7,122 (7068/54) | 0 fail |
+| 12654 / 2^14 | 25309 mod 2^15 | 2786061519712018 | 3606947894919168 | 0.644 | 24 | CLOSED | 967 | 28 | 2,478 (2470/8) | 0 fail |
+| 14209 / 2^14 | 28419 mod 2^15 | 3128395746799378 | 3606947894919168 | 0.644 | 25 | CLOSED | 1,479 | 30 | 4,014 (3991/23) | 0 fail |
+| 14831 / 2^14 | 29663 mod 2^15 | 3265329437634322 | 3606947894919168 | 0.644 | 30 | CLOSED (4 runs mod 2^16) | 7,745 | 38 | 9,091 (9047/44) | 0 fail |
+| 15453 / 2^14 | 30907 mod 2^15 | 3402263128469266 | 3606947894919168 | 0.644 | 27 | CLOSED | 2,227 | 33 | 3,963 (3949/14) | 0 fail |
+
+- **Runs.** `fx4 wit` LIMIT 48 via `lr/cyl.sh` (≤3 parallel). Run names are `a_r` of the child cylinder: 703 → 703 + 2048j mod 2^14 (j = 0..7); 470, 2354, 2699 → r + 4096j mod 2^14 (j = 0..3); 14831 → 14831 + 16384j mod 2^16 (j = 0..3).
+- **The deep one.** 5396/2^13 left 10 residues OPEN at LIMIT 48 (listed in `e_13_5396.txt`); each was rerun with PRE = 48, RESF = residue, LIMIT 62 (runs `13_5396_o1..o10`) and closed with 2–8 leaves each, max depth 52. Its forest is 5.2× the ds estimate and has a long tail (≥ 400 leaves at every depth 33–42). Depth 52 against ds max 27 is the largest forest-over-ds gap seen so far (previous: 41 vs 26).
+- **703.** LR's halves timed out at 170 s (their rc-124 logs `o_/e_/x_12_703`, `12_2751` are superseded by the `14_*` runs); split mod 2^14 the 8 children took 34–57 s per batch of three. The forest is 22,091 leaves (3.1× the ds estimate), max depth 38.
+- **Mass per leaf** (leaves per 1,000 units): 703/11: 168.5; 2699/12: 274.5; 5396/13: 660.2; 14831/14: 472.7; the rest 26.9–234.3. Mostly lower-yield than LR's 8 (36.5–88.6).
+- **Checks** (`lr/ou_check.sh R A RUN...`, output in `v_a_r.txt`): verify_sub verified = total = leaf lines for each cylinder (e.g. 190,612 hops on 703); `tile.py` exact; `used.py` then `gate/bin/recheck.py ... 275468545810 220150628352`. Shard-format fit was not measured. Indicative only: `used_components` from used.py (may not be the same count as LR's §3 figure) exceeds 4,096 for 703 (8,198), 2699 (6,611), 2231 (4,599), 470 (4,382), 2354 (4,282); 14831 has 3,590 and 4774 has 3,993.
+- **Data** (`lr/ODDU/`, gzipped): `l_<run>.txt.gz` leaves, `w_<run>.txt.gz` witnesses, `u_<a>_<r>.tsv.gz` used helpers with provenance, `o_/e_/x_` fx4 stdout/stderr/rc, `v_<a>_<r>.txt` checks. BA.lab is not stored: regenerate with `python3 -I conn/lab.py BA.tsv 275468545810 220150628352 BA.lab`.
+- **Ops.** About 27 CPU-min (summed user time), ≤ 3 processes, all under `timeout`. Two runs were auto-backgrounded by the harness after 180 s (the 5396/2130/2231 batch, under timeout 570, and a `caffeinate -w` wait helper); a Monitor until-loop watcher was also started and stopped (its pgrep matched itself). All finished or were stopped, and every later call was kept under 170 s wall. One self-inflicted loss: on the case-insensitive filesystem a merge file `L_14_619.txt` truncated `l_14_619.txt`; 619 was rerun (4 s) and the script now writes `ml_/mw_`.

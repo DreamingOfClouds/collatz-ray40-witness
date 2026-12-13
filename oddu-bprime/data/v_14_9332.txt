@@ -1,0 +1,5 @@
+worker 0/1 verified leaves 3838 (cyl56 0, sampled old 3838) hops 34059 of total leaves 3838
+leaf lines     3838
+tiling ok 3838 leaves, max depth 33
+used_labels 7697 used_components 3443 used_helpers 7122 labels 386431 max_label_bits 78 max_k 49
+rechecked 7122 kinds {'I': 7068, 'D': 54} failures 0
