@@ -7,7 +7,7 @@ rechecked it independently). This directory holds only our independent validatio
 anton's zip.
 
 ## Validation (`src/validate.py`, output `validation.json`)
-Run with `python3 -I src/validate.py UNZ_DIR validation.json` (uses `../factory/factory.py` and `../factory/prov.py` and a catalogue checkout).
+Run with `python3 -I src/validate.py UNZ_DIR validation.json`. It imports `../factory/factory.py` and `prov.py`, and those expect a ledger checkout at `factory/../ruleR/src/Collatz/Community/Ledger` (`factory.CAT`).
 - All 7 table sha256s match the manifest. The counts match FORMAT.txt:
   - 91,467 leaves, depth 25;
   - 691,476 joins, longest chain 42;
@@ -15,7 +15,7 @@ Run with `python3 -I src/validate.py UNZ_DIR validation.json` (uses `../factory/
   - 34,934 closed labels and 30,068 pruned labels in 12,051 components.
 - The leaves tile Z_2 exactly, and R_d matches. Every hop verifies (clock t = d). The edge table has 0 bad edges.
 - All 22,883 helpers re-price against B: `c < 2^30 B(z)` for all z, `c = 2098 mod 2304`, never Raised, and `Y = 2^e 3^j`.
-- Every helper's receipt matches our catalogue snapshot: 22,883 of 22,883 (I 21,892, P 790, F 34, R 167). For F, only the foot residue and the gate class are matched.
+- Every helper's receipt matches our catalogue snapshot: 22,883 of 22,883 (I 21,892, P 790, F 34, R 167). For F, only the foot residue and the gate class are matched. For all P and F helpers, the caller at the same t lands in the Foot residue.
 
 ## Lean modules (`lean/`, path `Collatz/Community/Ledger/<module>.lean`)
 | module | role |
@@ -40,10 +40,9 @@ Run with `python3 -I src/validate.py UNZ_DIR validation.json` (uses `../factory/
 8. Edges1, Edges2, Edges
 9. Axis40Witness
 
-**Notes on `stub/`:**
-- `stub/Axis40Helpers.lean` is a LOCAL STAND-IN with the real rows, used for local tests. It is not for landing.
-- The Edges modules assume anton's X/E/J reduce in the kernel and follow the row order of `used_helpers_closed.tsv`.
-- `supports_of_ready` assumes `Y k` unfolds to `2^(E k) * 3^(J k)`.
-- `stub/Axis40WitnessRoots.lean` and `stub/Axis40WitnessEdges.lean` are sorried stubs, used only for the wiring compile.
+**Notes:**
+- The Edges modules and `Axis40Witness` import anton's LANDED `Axis40Helpers` (bcdbe6ae). Its 22,883 rows equal `used_helpers_closed.tsv` in order.
+- `supports_of_ready` takes `Axis40Helpers.Ready` directly.
+- `stub/` holds sorried Roots/Edges stubs, used only for the local wiring compile.
 
-All modules (with the real-row helper stand-in) were kernel-checked locally; see RESULT.md. Sizes and sha256 are in `lean/manifest.txt` and `SHA256SUMS`. The generator is `src/gen_axis40.py UNZ_DIR LEDGER_SRC OUT STUB`; it pins the shas of the landed sources.
+All modules (with the landed helper table) were kernel-checked locally; see RESULT.md. Sizes and sha256 are in `lean/manifest.txt` and `SHA256SUMS`. The generator is `src/gen_axis40.py UNZ_DIR LEDGER_SRC OUT STUB`; it pins the shas of the landed sources.

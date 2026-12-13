@@ -53,6 +53,7 @@ No posts, no server Lean checks, no collatz_status.
   | F | 34 | CompanionBook foot gate at the cited index, helper in the gate class with `X ≥ a` |
 
 - **Caveat on F:** the gate and caller forms of F (e.g. `[36658,82944]`, `[65170,147456]`) are not in a catalogue table we parse, so for F only the foot residue and gate class are receipt-matched.
+- **P and F relation:** for all 824 P and F helpers, the caller at the same `t` lands in the Foot residue for every z. The check is `ca + cm·t0 ≡ fa (mod fm)` and `cm·(Y/m) ≡ 0 (mod fm)`, with 0 failures.
 - Floor/LowDonors status is certified by catalogue membership only, as in neighbour/. anton's low-price, phase, size and slope tests on permits were not re-implemented.
 
 ## 2. Encoding (`lean/gen/`, 19 modules, 4.9 MB)
@@ -77,13 +78,22 @@ No posts, no server Lean checks, no collatz_status.
   - `supports`: the exact requested signature (guarded `hR`), proved by `Axis40FactoryWitness.supports_of_edges_guarded` with `FactoryWitness.shield_priceAt` (s = 6561, v = 30, i1 = 20, D = 12). It also proves the kernel anchors `G_lab0_comp`, `G_lab20_comp`, `G_dep`, `G_form0` and `G_form20`.
   - `supports_of_ready`: takes the unguarded form `Fit … (X k + Y k * z)`, which is anton's `Axis40Ready.ready` shape, and unfolds `Axis40Helpers.Y`.
 
+**Deviations from the brief**
+- **Label word:** 75+7+14 (k field 7 bits, as N1 and Ray40), not FORMAT.txt's 76+6+14. Every label fits both layouts.
+- **Shard format:** the shards use the Tr-based `ok G CS` (plain `iter`), not the flat `okF`/`fast_iter` style. A flat table of 2^16 slots × 96 bits is about 1.5 MB of hex, over the module cap, and the flat layer would need its own Fast/Flat re-instantiation. Local kernel time is 5–8 min per 0.5 MB shard, comparable to the landed Ray40 old-format shards (5–9 min). Flat remains an option if server time is too tight.
+- **Extra modules for landing:** beyond the requested Labels/DataNNN/Roots/Axis40Witness, landing needs `Axis40WitnessChecker`, `Axis40WitnessSound` and `Axis40FactoryWitness` (the re-instantiation), plus `Labels0/1` and `Edges1/2/Edges`.
+
 **Names**
+- The collision check rests on the namespaces plus our 11 Dec ledger snapshot (no `Axis40*` file there), not on the live ledger.
 - Every declaration lives in `CollatzConjecture.Axis40Witness`, `Axis40FactoryWitness` or `Axis40WitnessDataNNN`, so nothing collides with Ray40Witness or FactoryWitness.
 - One Mathlib clash was found and fixed: `GL` is a Mathlib token, so the label halves are named `Geven` / `Godd`.
 
 **Dependency on anton's module**
 - The Edges modules depend on anton's `Axis40Helpers` (X E J Y), which must be kernel-reducible and agree with `used_helpers_closed.tsv` row order; `Y k` must unfold to `2^(E k)·3^(J k)` for `supports_of_ready`.
-- Locally we used a stand-in with the real rows (`lean/stub/Axis40Helpers.lean`, packed `X + 2^80·(E + 2^7·J)`).
+- **anton's `Axis40Helpers` is LANDED** (bcdbe6ae, sha c396025a). It provides namespace `CollatzConjecture.Axis40Helpers`, `X E J`, `Y k := 2^E k * 3^J k`, `count := 22883` and `Ready := ∀ k, k<count → ∀ R, Fit A S 30 R (X k+Y k*R)`.
+- All 22,883 decoded rows equal `used_helpers_closed.tsv` in order (Python decode of its HT, 0 mismatches).
+- `supports_of_ready (hR : Axis40Helpers.Ready)` consumes it directly, for example with `Axis40Ready.ready` (7117797c).
+- Before anton's module landed, local tests used a stand-in with the same rows. That stand-in is no longer packaged.
 
 Module sizes and sha256 are in `lean/gen/manifest.txt` and in the package's SHA256SUMS.
 
@@ -94,14 +104,20 @@ Module sizes and sha256 are in `lean/gen/manifest.txt` and in the package's SHA2
 - The edge simulation passes all 65,536 records.
 - Negative controls are all rejected: a flipped record bit, a dropped record, a dropped root, a corrupted edge record, and a wrong kind-0 record at an anchor.
 
-**Local compile (Lean v4.36.0)**
+**Local compile (Lean v4.36.0). What was checked where:**
+- **Mathlib tree** (landed-module copies from pointwise/, deep ledger stubbed): Checker, Sound, FactoryWitness, Labels0/1/Labels, the helper stand-in, and `Axis40Witness`. Under Mathlib:
+  - The real Data001–008 and the real Roots (with the simp-free `all_ok`) elaborate, with shard proofs sorried.
+  - The landed `Axis40Helpers` text compiles.
+  - `Axis40Witness` (`supports`, `supports_of_ready` on `Axis40Helpers.Ready`) compiles against it, with sorried Roots/Edges stubs.
+  - Under Mathlib the real Edges1/Edges assembly was not elaborated: the sandbox SIGKILLs processes above 6.5 GB (memory, not a Lean error). Edges is covered by the no-Mathlib kernel run.
+- **No-Mathlib tree:** the kernel `decide` of every Data/Edges/Roots theorem, with the edge definitions copied verbatim.
 - Compiled against the landed-module copies used by pointwise/ (deep ledger stubbed as there):
   - `Axis40WitnessChecker`, `Axis40WitnessSound`, `Axis40FactoryWitness`, `Labels0/1`, `Labels` and the stand-in `Axis40Helpers`: all OK.
   - `Axis40Witness` against sorried Roots/Edges stubs: OK. This checks the wiring, the anchors by `decide +kernel`, and the `Fit` namespace. `sorryAx` comes only from the stubs and the stubbed deep ledger.
 - Kernel tests of the data modules used a no-Mathlib `Collatz.Basic`, because this sandbox SIGKILLs processes above about 6.5 GB and Mathlib alone takes 5.8 GB. The kernel computation is identical:
   - **All data modules pass**, user time each: Data001 291 s, Data002 298 s, Data003 463 s, Data004 417 s, Data005 309 s, Data006 467 s, Data007 403 s (two in parallel), Data008 41 s.
   - The real `Axis40WitnessRoots` passes (`roots_tile` decided over 690 roots; `all_ok`).
-  - Edges: `Edges1` 219 s, `Edges2` 27 s, and the real `Axis40WitnessEdges` (`Es_ok`, `Es_length`) all pass, against the real-row helper stand-in.
+  - Edges: `Edges1` 219 s, `Edges2` 27 s, and the real `Axis40WitnessEdges` (`Es_ok`, `Es_length`) all pass, first against the real-row stand-in, then against a no-Mathlib copy of anton's LANDED `Axis40Helpers` (Edges1 154 s, Edges2 24 s, Edges OK).
   - Peak memory is at most 2.2 GB. Total local Lean time was about 60 CPU-min.
   - The no-Mathlib tree swaps in two stand-ins:
     - `Axis40FactoryWitness` replaced by its edge-table definitions copied verbatim;
@@ -111,4 +127,4 @@ Module sizes and sha256 are in `lean/gen/manifest.txt` and in the package's SHA2
 
 ## 4. Package
 
-`ghrepo/axis40/` contains `lean/`, `stub/`, `src/`, `validation.json`, README.md and SHA256SUMS. anton's raw zip is not included.
+`ghrepo/axis40/` contains `lean/`, `stub/` (sorried Roots/Edges wiring stubs only), `src/`, `validation.json`, RESULT.md, README.md and SHA256SUMS. anton's raw zip and his `Axis40Helpers` are not included.

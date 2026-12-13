@@ -447,7 +447,7 @@ import Collatz.Community.Ledger.FactoryWitnessPointwise
 `B z = {A} + {S}*z` (`S = 2^30*3^8`; ray 40 and its neighbours e = 1, 2 are the three 3-adic thirds).
 anton's common forest (axis40.zip, export n-38a5096c2a; {len(LV)} leaves, depth <= 25, {sum(len(c) for _, c in blocks)} joins),
 encoded over `Axis40WitnessChecker`: the edge table (`Es_ok`) over the {len(CL)}-label closed table and the {NH} helpers
-of `Axis40Helpers`, the root tiling and {len(roots)} shards. The price is pointwise: `shield_priceAt` on the chart class
+of anton's landed `Axis40Helpers` (row `k` = line `k+2` of `used_helpers_closed.tsv`), the root tiling and {len(roots)} shards. The price is pointwise: `shield_priceAt` on the chart class
 `280260370 mod 18345885696`; the helper premise is needed only at Shield points (`supports_of_edges_guarded`). -/
 
 namespace {NS}
@@ -478,9 +478,9 @@ theorem supports (hR : ∀ k, k < {NH} → ∀ z, Shield ({A} + {S}*z) →
     (i1 := {R1}) (D := 12) G CS roots (FactoryWitness.shield_priceAt fun t => by omega) (by norm_num) (by norm_num)
     G_dep Es_ok Es_length G_form0 G_form{R1} hR G_lab0_comp G_lab{R1}_comp roots_tile all_ok
 
-/-- `supports` from the unguarded helper premise (anton's `Axis40Ready.ready` shape, `Y k = 2^(E k) * 3^(J k)`). -/
-theorem supports_of_ready (hR : ∀ k, k < {NH} → ∀ z,
-    FactoryWitness.Fit {A} {S} 30 z (Axis40Helpers.X k + Axis40Helpers.Y k * z)) :
+/-- `supports` from anton's unguarded helper premise `Axis40Helpers.Ready` (e.g. `Axis40Ready.ready`):
+`Ready` holds at every `R`, so in particular at the Shield points; `Y k = 2^(E k) * 3^(J k)` by definition. -/
+theorem supports_of_ready (hR : Axis40Helpers.Ready) :
     ∀ z, Shield ({A} + {S}*z) → Row314CertifiedBudgetRank.Supports Row314PrepaidFrontier.old ({A} + {S}*z)
       (Row314PrepaidFrontier.old ({A} + {S}*z)) :=
   supports fun k hk z _ => by

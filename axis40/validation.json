@@ -58,6 +58,16 @@
    "R": 167
   }
  },
+ "P/F caller at the same t hits the Foot residue (every z)": {
+  "ok": true,
+  "info": {
+   "ok": {
+    "P": 790,
+    "F": 34
+   },
+   "bad": {}
+  }
+ },
  "receipts": {
   "matched": 22883,
   "of": 22883,

@@ -9,7 +9,8 @@ sys.dont_write_bytecode = True
 HERE = os.path.dirname(os.path.abspath(__file__))
 NB = os.path.join(HERE, '..', '..', 'neighbour')
 sys.path.insert(0, NB)
-sys.path.insert(0, HERE)            # packaged copies of factory.py / prov.py, if present
+sys.path.insert(0, os.path.join(HERE, '..', '..', 'factory'))   # ghrepo layout: axis40/src -> factory/
+sys.path.insert(0, HERE)
 import factory, prov                      # our code (neighbour/)
 from factory import T, up
 U, OUTJ = sys.argv[1], sys.argv[2]
@@ -197,6 +198,17 @@ for X, Y, pid in H:
         ok = (cb in companion and cb in foot and cj < len(foot[cb]) and foot[cb][cj] == ft and inclass(X, Y, a, m, a))
     if ok: res[tag] += 1
     else: miss[tag] += 1; missdetail.setdefault(tag, p)
+# P / F: "the caller at this same t hits the Foot residue": with X + Y z = a + m t (t = t0 + (Y/m) z),
+# caller(t) = ca + cm t must lie in fa mod fm for every z: ca + cm t0 = fa (mod fm) and cm (Y/m) = 0 (mod fm).
+cf = Counter(); cfbad = Counter()
+for X, Y, pid in H:
+    p = PM[pid]; tag = p[0][0]
+    if tag not in ('P', 'F'): continue
+    (a, m), (ca, cm), (fa, fm) = p[1], p[2], p[3]
+    t0, q = (X - a) // m, Y // m
+    ok = (X - a) % m == 0 and Y % m == 0 and (ca + cm * t0 - fa) % fm == 0 and (cm * q) % fm == 0
+    (cf if ok else cfbad)[tag] += 1
+check('P/F caller at the same t hits the Foot residue (every z)', not cfbad, {'ok': dict(cf), 'bad': dict(cfbad)})
 nmatch = sum(v for k, v in res.items() if len(k) == 1)
 R['receipts'] = {'matched': nmatch, 'of': len(H), 'matched_by_kind': dict(res), 'unmatched_by_kind': dict(miss),
                  'example_unmatched': missdetail, 'catalogue': 'ruleR/src/Collatz/Community/Ledger snapshot (11 Dec)'}
