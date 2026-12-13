@@ -1,0 +1,203 @@
+{
+ "layout": "VARIANT 15-bit component: x = c + 2^15*(k + 2^6*a) (a<2^75); CS start + 2^16*w (24 bits); label index 16 bits; fuel 48",
+ "table": {
+  "labels": 46091,
+  "components": 19601,
+  "R1": 10,
+  "max_a_bits": 74,
+  "k_range": [
+   14,
+   46
+  ],
+  "edge_helpers": 26490,
+  "max_hops": 43
+ },
+ "forest": {
+  "leaves": 435362,
+  "max_depth": 58,
+  "roots": 3432,
+  "data_modules": 39
+ },
+ "files": {
+  "labels_closed.txt": "557feecb1614a829c9d3fbcfc867265eaba82d3303ed99be5aa6d34b178348ac",
+  "edges_closed.tsv": "45d6f7901c98d1d0435128427f5f0825d466b76e319b52b285318db25e26313a",
+  "wit_closed.txt": "93b442600487a64fce33ebcb01f0a0053bc6deeff8c51db64d2d1d2785b8fc7c",
+  "used_helpers.tsv": "a1128ed964df6dab2aaef395005b51f4999349b53cb3628e75e3e22c6254b480",
+  "params.json": "eeb08eda68fb92fcf4e7f7e48da56bca5044707f147ea6974b8cd97a1b7a3d95",
+  "../work/explicit.txt": "15a7a0b016bc1bd4e4bf64b8e83c49c4463e8330fd200a71ecd3f15f56e98955",
+  "../work/leaves_rd.txt": "16a30c788828a5256095c5eeadd47d01897deca00c3c83995389b6066fdc5440",
+  "../work/tickets.tsv": "ae6f6bf26e09a6a72864b440f6ec98134931b0234cfe5c82d70d951757ff77fd"
+ },
+ "shards": {
+  "Ray29KelvinChecker.lean": [
+   4411,
+   "c838ec06a1a655f1b2b7e6eb28a706c7646d213f2148544f545c54343d4c6fb9"
+  ],
+  "Ray29KelvinData001.lean": [
+   514302,
+   "cf6e14fa09cb426751564a45c8bdca6cac805936ca0f8d397a252d6b0f6bf591"
+  ],
+  "Ray29KelvinData002.lean": [
+   514278,
+   "a52e63132b957252ee850a9f99532e7ba31b7b11aa75a5c0f347a094dcc79d54"
+  ],
+  "Ray29KelvinData003.lean": [
+   512631,
+   "413e03280bbd640b27520bdd9cffeee864abceb18499156df230289eb47b8cda"
+  ],
+  "Ray29KelvinData004.lean": [
+   510242,
+   "d924aa9f131669d122995d2868125836d801ab3953b423608b9e1263f885e910"
+  ],
+  "Ray29KelvinData005.lean": [
+   506970,
+   "877eea65256250ac6e9b9fc774b0f33a5bbecb99a2948c2b1156304c3bded4b9"
+  ],
+  "Ray29KelvinData006.lean": [
+   514566,
+   "98aa0c3db5956cad40a3dcd9095b2ebc3ba1a54a5864b2feecc971ab4cf38ff0"
+  ],
+  "Ray29KelvinData007.lean": [
+   513756,
+   "cda0186c252dfa8176f5941237726d09c4fef65fdc366763c444ff388ee864e9"
+  ],
+  "Ray29KelvinData008.lean": [
+   512880,
+   "d6cf17be4e1a21b452facf28b23fc364a4bb3ef47efb3c33e4252fa40051ecb8"
+  ],
+  "Ray29KelvinData009.lean": [
+   510625,
+   "127e8fa74aae60b44755ba72a58235fceeac25474dc5c694b440c34ab24e73b3"
+  ],
+  "Ray29KelvinData010.lean": [
+   512735,
+   "ec83005c7d3347ec4c612272388c922037ddc62b112a2049c0fca84e2c3002a8"
+  ],
+  "Ray29KelvinData011.lean": [
+   513495,
+   "2b43f8111931fd42c7897e9bbdd26ed6fb75e732aed97176aee2503e8889dc0b"
+  ],
+  "Ray29KelvinData012.lean": [
+   514956,
+   "b3a5e5a730308888ad32c3a397e4f5a77a698ab6ee13ecd3522c9576eec26527"
+  ],
+  "Ray29KelvinData013.lean": [
+   512674,
+   "48fc038335bcaa08cae818a64fef26004c883fe8000ffbc4230c7ac435608609"
+  ],
+  "Ray29KelvinData014.lean": [
+   515808,
+   "cd5a24f98b76bbfa50903f7c56d1c1a174dcd07d9ddbe1699af0a28da9968ca3"
+  ],
+  "Ray29KelvinData015.lean": [
+   508908,
+   "d26f6e06adf9feb14de57cee53ac00057221918f288785362040e11408fe17ff"
+  ],
+  "Ray29KelvinData016.lean": [
+   514812,
+   "fde059d3b6b7fa211b34830ebf7d6768127ec28c9b605fddf95ccb59ec10a15c"
+  ],
+  "Ray29KelvinData017.lean": [
+   513045,
+   "bb859d5418ce5a9438cc43793cb4b2cee3557c748729223f387c621f993aabd0"
+  ],
+  "Ray29KelvinData018.lean": [
+   513045,
+   "2472e33bae75d18dc3ebb786eb9c8bd16c617e2a852117923dc5d5119e53d764"
+  ],
+  "Ray29KelvinData019.lean": [
+   513964,
+   "dce10374bc161775b0400b343922e25f697ea176162d421d166f03c93f38c258"
+  ],
+  "Ray29KelvinData020.lean": [
+   514649,
+   "05b8132876a262bacdb32724085f3b2f3f3a3c4f1e08a5fec0c07c0ff6c811b6"
+  ],
+  "Ray29KelvinData021.lean": [
+   507595,
+   "85bc72bd55dfd35fc77c9dca4e1c35b38e265d5cfd8b585da84f74f529fd6d65"
+  ],
+  "Ray29KelvinData022.lean": [
+   512762,
+   "2c202b6fe839905f035f510e0237b0fe636d9f830f6f83bd181928af5382219d"
+  ],
+  "Ray29KelvinData023.lean": [
+   515116,
+   "c67addd682f401f9dea4df5a716a2995004141d9e602b5c2c80356230d89fdbf"
+  ],
+  "Ray29KelvinData024.lean": [
+   534085,
+   "8267418e8113e838ef4b018597470ebb9b2266e3f440928be0cc0f28ad866a41"
+  ],
+  "Ray29KelvinData025.lean": [
+   512944,
+   "36b5491c5117a26c8430026585f3259179ba2b9888464f229ca075ed4e450423"
+  ],
+  "Ray29KelvinData026.lean": [
+   514984,
+   "22939c7efa339ef824e987ab2db7a1ff335531ecb4ee09c0c93bba378d8b7481"
+  ],
+  "Ray29KelvinData027.lean": [
+   519868,
+   "2cd9b4a8025122374092bd80de8e2efccb009f10757aa96d3e09c789d005ce35"
+  ],
+  "Ray29KelvinData028.lean": [
+   517689,
+   "d5be4853a5487e7daabecda7ec92c427b0963efba8bed30112536fc5c0f6f667"
+  ],
+  "Ray29KelvinData029.lean": [
+   517128,
+   "b650d887bf99c11e2cbaf6ee5fbbc63a1bdd1114a0875ca98bb3c245df981784"
+  ],
+  "Ray29KelvinData030.lean": [
+   518138,
+   "78da65e564e651739efc0a05bc7e419d7f07356b30b24a2e0ff630739b0fe5f5"
+  ],
+  "Ray29KelvinData031.lean": [
+   514204,
+   "7c68898bf4c5330fc1cdeaabea3589c735703a4f618864cd3ea44f93f822d915"
+  ],
+  "Ray29KelvinData032.lean": [
+   517578,
+   "92a4081327308e56e5f3626364f6095c606d4859387851a5c71a80abed2115f3"
+  ],
+  "Ray29KelvinData033.lean": [
+   514325,
+   "a7a8c08d12b7ed6a16ef4d6b3f013f3203b4dbb714df5c845f2af25f98353464"
+  ],
+  "Ray29KelvinData034.lean": [
+   513160,
+   "c5f061984434961b0334f178e35353df8c325d7688ae40a083d5b4dbe5796d7e"
+  ],
+  "Ray29KelvinData035.lean": [
+   514544,
+   "ae528d78b11e7b3b7ef1aafc42c46a5d9e6f1dee15d06b0146be85ec17e226b2"
+  ],
+  "Ray29KelvinData036.lean": [
+   513987,
+   "fe29ac67f8e06a58cf4ffbb9061f95afc8193d5e0bb38f8ceca0f0ddf6d8a460"
+  ],
+  "Ray29KelvinData037.lean": [
+   510088,
+   "3f0d7e5cde876785e5db6932f34782e899f01b71fa9199197d772b14c8459e64"
+  ],
+  "Ray29KelvinData038.lean": [
+   516709,
+   "12080cd87cc35435b5fd160764020acc87ff1404a79b4268bbad279f963b560c"
+  ],
+  "Ray29KelvinData039.lean": [
+   334941,
+   "2e541b5cccc4119cb0f105f3b8a2a9d60734b9cf22f3d62fa562b2da2bf47854"
+  ],
+  "Ray29KelvinLabels.lean": [
+   1727876,
+   "06ce9f66775fdd8b8bb485988f4e6569dd3391ef3022e5c13005a632d6813bd0"
+  ],
+  "Ray29KelvinRoots.lean": [
+   5703,
+   "8539dbb7ac227f43a4409cc0cfee348c1c690dbd6b927ecf9329b2a935127561"
+  ]
+ },
+ "shards_total_bytes": 21616176,
+ "manifest.txt": "61d03ac9af01a94851dbcec902bbaef7cd5a2984ef3f5648097bde07d2f65f90"
+}
