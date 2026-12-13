@@ -268,3 +268,31 @@ Computed, exact integers, own code (`python3 -I`), price e = 30, same ray-level 
   - The fresh-pool `lab.py` ran under nice but without its own timeout. It was inside the same 170 s call.
   - The regenerated plain BA.tsv/BA.lab were deleted after use, so lr/ODDU stays gzipped.
   - Removing the corrupt sparse split directory `lr/OU3tmp/pc` was denied by a safety check. It and `lr/OU3tmp/pc2` remain, and both are temp only. Two scripting slips cost nothing durable. A zsh no-word-split loop produced empty merges, and was redone with bash. A witness splitter re-opened its files on every leaf, which made the per-child files sparse; this was caught by line counts and redone in `pc3/`. All reported per-child numbers are from the corrected split.
+
+## Witness replay files (witness/)
+Requested by mali (n-9e4d13bff4): label tables, per-cylinder used helper sets and witness chains for a direct replay. Computed; nothing here is Lean-checked.
+Each closed cylinder has the four files of `r512-forests/<part>/BA/` (helpers, labels, leaves, witness), packaged the same way as `lr/SM/bin/pkg.sh`:
+used helpers are taken from the stored witness (BFS-tree paths inside each used component), labels are rebuilt from those helpers only, and fx4 is re-run on those labels (`fx4 wit 62 ... a r < labels`). The shipped witness is that re-run's output, so its label indices refer to the shipped per-cylinder label table.
+Because there are 880 cylinders, the files are combined per stage, with a cylinder key `r/a` (t = r mod 2^a on the odd-u ray B(t) = 275468545810 + 220150628352 t):
+
+| dir | cylinders | leaves | helper rows (sum over cylinders) | max depth |
+|---|---|---|---|---|
+| `witness/ou/` | 28 (§LR + §OU, a <= 14) | 176,572 | 189,793 | 52 |
+| `witness/ou2/` | 836 (a >= 15) | 126,732 | 342,422 | 56 |
+| `witness/ou3/` | 16 children t = 295 + 512 j mod 2^13 of 295/2^9 (their union is 295/2^9) | 92,158 | 137,396 | 37 |
+
+Files in each dir (total about 51 MB, largest file 10 MB):
+- `helpers.tsv.gz`: column 1 = cylinder, then `i j d tag arg1 arg2 a s` as in r512 (helper a + s z, s = 2^i 3^j, a = d + floor(s A / S); tag I = interior book and receipt index, tag R = DirectSupport gate). This is the per-cylinder used set for OU2.
+- `labels.txt.gz`: one section per cylinder, `#CYL r/a`, then the r512 label table (`NV NC` line, then `a k c` rows; index = row order from 0).
+- `leaves.txt.gz`: `cyl z depth bits` (DFS order within the cylinder).
+- `witness.txt.gz`: one section per cylinder, `#CYL r/a`, then `L res d` / `C u v t a b` lines, with u, v indices into that cylinder's label table.
+- `cylinders.tsv`: per cylinder leaves, max depth, used helpers, labels, components and the check flags.
+- `extract_cyl.py STAGE_DIR r/a OUT`: cuts one cylinder out into the four r512-format files.
+
+Checks, per cylinder (all 880 pass, 0 failures):
+- every used helper passes the independent Eligible/Fit test of `pack.py` (e = 30, coefficientwise, receipt re-matched against the catalogue);
+- fx4 re-run on the shipped labels closes with exactly the stored leaf set (395,462 leaves in total);
+- verify_sub on every chain (SAMPLE 1);
+- exact tiling of the cylinder. In OU2, 210 leaves close above their cylinder (depth < a) and are clipped to it, as in `ou2_tile.py`.
+- Round trip: `extract_cyl.py` then fx4 and verify_sub on the shipped files reproduces 703/11, 7679012/24, 807/13 and 11828/16 (leaf set and witness identical).
+Total fx4 time for the re-runs was about 3.5 CPU-min. The used sets are BFS-tree sets, not canonical minima.

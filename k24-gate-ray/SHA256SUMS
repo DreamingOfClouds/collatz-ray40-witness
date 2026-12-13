@@ -1,4 +1,4 @@
-faa999b417b2958fa12c04796c04818497298f6afb06abed187a5ae404a21386  ./RESULT.md
+0944cb352ad41476d162577195f257dc2561c73d5e7913aabb29637e60ada6ee  ./RESULT.md
 9119d94fb31f850b42ccdf46523715208be27f9c6871a6f2f97f36d1fe7c53ff  ./whole_ray/used_helpers.tsv
 373ded13bb613df7185b1a05be360693dae80171aa134a001db67e7c5a14e9ec  ./whole_ray/rd.tsv
 f4a61012247ace88015563eb2b40ab63711539d134df8ee0bfa1bdd5a64c0a93  ./whole_ray/manifest.json
@@ -8,3 +8,7 @@ e83c224ea86aec64bb67adc3b4123a01ad176254313a039287cf0ec686636ebc  ./repro_k24_t2
 d3913b1d27a1130fdb6cbf0b74d94320255ce408b18062ac204baad29140ae1d  ./repro_k24_t25mod27/leaves_rd.txt
 45df1dc2d186cd64b652a57f73f71db662d3bbbc5d7525c4c1187e762ee7c7cf  ./repro_k18/used_helpers.tsv
 f36ea2489cba3771c1f7bc8cb199548249c765f1cde5952d32f01e4c256f678b  ./repro_k18/leaves_rd.txt
+7e71b5a929ef21a5f9b8faa63841306dbc6d4e3077fb39e24da0ee42aed0fa0a  ./whole_ray/helpers.tsv.gz
+26a3e581ecf062b9527791cfeae24c6ca5b2d7585d52ed6d5f77d7da8ab717b9  ./whole_ray/labels.txt.gz
+4f00bddd6b9864145a3075e765d5f482f6e90e4adae14e3196cad8f350760d75  ./whole_ray/leaves.txt.gz
+aa3bd8f9ef8ecd98dba6521f0ca7e3d7548f47f06be8d27a28ba92c38782f333  ./whole_ray/witness.txt.gz

@@ -135,3 +135,11 @@ and 53 for (a), all at most 63.
 - a/ also has finish.json (the manifest numbers), verify_all.txt and wit_sample1000.txt.
 - a31/, a31_31/, a31_287/: the split runs of cylinder 31.
 - *.mklab.log: the pool logs.
+
+## whole_ray witness and labels (added for mali's replay request, n-9e4d13bff4)
+`whole_ray/` is the unsieved k24 whole-ray forest (A = 2366899515154, S = 2^30 3^8, 333,538 leaves, max depth 35). It was built by `fx4 wit` on the FULL gen pool (1,084,992 labels) as 256 cylinders mod 2^8, merged in DFS order. The landed `GateK24*` modules do not use this forest: they use the 105-class sieved forest (10,556 leaves, `../k24-sieved`), which `FactoryWitness.supports_of_edges_sieved` consumes. The full-pool wit and labels were not shipped before; here they are, in the r512 format, pruned to the used helpers:
+- `helpers.tsv.gz`: the 92,283 used helpers (91,418 I / 865 R), columns `i j d tag arg1 arg2 a s`, same set as `used_helpers.tsv` (sha256 9119d94f...).
+- `labels.txt.gz`: labels rebuilt from those helpers only: 133,159 labels in 40,876 components (the "104,241 used labels" are the chain endpoints; the table also holds the BFS-path labels between them).
+- `leaves.txt.gz`: `z depth bits`, DFS order. Same leaves in the same order as `leaves_rd.txt.gz`.
+- `witness.txt.gz`: `L res d` / `C u v t a b` chains (indices into the pruned `labels.txt.gz`).
+Checks: fx4 re-run on the pruned labels (256 cylinders mod 2^8, `fx4 wit 62 ... 8 c`, about 15 CPU-min) closes with 0 OPEN and gives the same 333,538 leaves in the same DFS order as `leaves_rd.txt.gz`; exact tiling (sum 2^-d = 1, prefix-free); verify_sub on all 333,538 chains: 2,694,480 hops, 0 failures (the hop count equals the original witness). Each used helper passes the Eligible/Fit test (X < 2^30 A, Y <= 2^30 S, 2098 mod 2304, 2304 | Y, not Raised) with its catalogue receipt. Table size is over the 16,384-label / 4,096-component shard format.
