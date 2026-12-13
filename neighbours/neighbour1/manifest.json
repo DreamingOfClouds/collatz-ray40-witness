@@ -1,0 +1,177 @@
+{
+ "A": 12934129676050,
+ "S": 21134460321792,
+ "leaves": 59440,
+ "nodes_cyl_sum": 118896,
+ "open_at_limit": 0,
+ "maxdepth": 24,
+ "maxchain": 47,
+ "R_d": [
+  [
+   0,
+   1,
+   0
+  ],
+  [
+   1,
+   2,
+   0
+  ],
+  [
+   2,
+   4,
+   0
+  ],
+  [
+   3,
+   8,
+   0
+  ],
+  [
+   4,
+   16,
+   0
+  ],
+  [
+   5,
+   32,
+   0
+  ],
+  [
+   6,
+   63,
+   1
+  ],
+  [
+   7,
+   124,
+   2
+  ],
+  [
+   8,
+   243,
+   5
+  ],
+  [
+   9,
+   475,
+   11
+  ],
+  [
+   10,
+   925,
+   25
+  ],
+  [
+   11,
+   1778,
+   72
+  ],
+  [
+   12,
+   3366,
+   190
+  ],
+  [
+   13,
+   6141,
+   591
+  ],
+  [
+   14,
+   10327,
+   1955
+  ],
+  [
+   15,
+   14269,
+   6385
+  ],
+  [
+   16,
+   12849,
+   15689
+  ],
+  [
+   17,
+   6104,
+   19594
+  ],
+  [
+   18,
+   1929,
+   10279
+  ],
+  [
+   19,
+   560,
+   3298
+  ],
+  [
+   20,
+   169,
+   951
+  ],
+  [
+   21,
+   48,
+   290
+  ],
+  [
+   22,
+   5,
+   91
+  ],
+  [
+   23,
+   1,
+   9
+  ],
+  [
+   24,
+   0,
+   2
+  ]
+ ],
+ "leaves_rd_sha": "de8444859987ad9fa068facb0d6419a7df29c2d4448fb065676e21ac569d65fe",
+ "wit_sha": "7ddff45a1cfc393a2acf06026ff6bf8e941f2166cfa793168b7cc78d3d7ad6d6",
+ "labels_sha": "364aca2840ef35f1e74d231e91be7c32bd476980b971269e826bbe42567a1b46",
+ "nb": "nb(1,n) = 27023769890578 + 2^30*3^8*1 + 2^30*3^9*n = B(n+1)",
+ "price_e": 30,
+ "pool": {
+  "A": 12934129676050,
+  "S": 21134460321792,
+  "e": 1,
+  "B0": 27023769890578,
+  "nb_shift": "nb(e,n) = B(n+1)",
+  "price_e": 30,
+  "helpers": 27527,
+  "kinds": {
+   "I": 27295,
+   "D": 232
+  },
+  "labels": 41563,
+  "components": 14036,
+  "labels_sha": "364aca2840ef35f1e74d231e91be7c32bd476980b971269e826bbe42567a1b46"
+ },
+ "pruned": {
+  "labels": 34567,
+  "components": 14020,
+  "R1": 23,
+  "max_a_bits": 74,
+  "max_k": 47
+ },
+ "format": "WIDE (shardgen_wide.py: comp 14b, label idx 16b, word 128b)",
+ "shards": {
+  "Neighbour1WitnessChecker.lean": "a4a0dc145e9631d8e6c0a1565901987757e01e19b8fe6a1abcfcace28882f179",
+  "Neighbour1WitnessData001.lean": "8eca4b67a057f0f77a06c81a9421f24a58d57a8da4884fa393875266e5882bad",
+  "Neighbour1WitnessData002.lean": "cde36a20248d31e13cd6392cdd0a67c3dcbd1c57e61ec7b4daafbbee17df92fc",
+  "Neighbour1WitnessData003.lean": "8a56cc5ed8d2bc504509c218d1090b073253691a67c93b184d0796ff1c9e768f",
+  "Neighbour1WitnessData004.lean": "44c89feb0c7b9f3e056e6dd45202b497e802a1cb6f10889b2fd77e7eccf9375b",
+  "Neighbour1WitnessData005.lean": "b571501579d914c26c570be9ca1a38d0879dd47fbe69752dd053edc7f77b811c",
+  "Neighbour1WitnessLabels.lean": "f80959345c2ff89ab459c037702a4ec646e921c0a63131c1a890b436f57bc3cc",
+  "Neighbour1WitnessRoots.lean": "cc9113e992533e419a946e09a5c4259b4f29ba09b45717797fdcd3496f9eccb9"
+ },
+ "shard_modules": 5,
+ "shard_manifest_sha": "b30a20a2edce5dce82c66d87cbfd4833a69b11756d981edf78c94f276aa8fa69"
+}
