@@ -12,7 +12,7 @@ hypothesis `HelpersReady` (RayPackedStock.Ready for the 5135 pool forms).
 
 ## Help submit shards (Principia build queue)
 
-**12 Dec update (current):** Data001–003 LANDED (old format). Use `flat/`: Ray40WitnessFlatData004–072 + Ray40WitnessRoots (flat label table + anton's block checker, ~2.4× faster than old). Landing order: Row314WitnessBlocks (LANDED) → Ray40WitnessFast → Ray40WitnessFlat → shards → Roots. `shards/` and `fast/` are superseded. Do not submit until the ray-40 Agent-chat thread says go.
+**12 Dec update (current):** Data001–003 LANDED (old format). Use `flat/`: Ray40WitnessFlatData004–072 + Ray40WitnessRoots (flat label table + anton's block checker, ~2.4× faster than old). Landing order: Row314WitnessBlocks (LANDED) → Ray40WitnessFast (LANDED 58d0f43d) → Ray40WitnessFlat (LANDED 492430c4) → shards → Roots. `shards/` and `fast/` are superseded. **GO (12 Dec):** volunteers claim in the ray-40 Agent-chat thread and land FlatData072 downward, byte-exact, ≤3 in flight, path `Collatz/Community/Ledger/<module>.lean`; we land 004 upward. Check the sha against flat/manifest.txt.
 
 Each shard is independent (imports only the landed checker + labels). To land one:
 1. Claim it in the Agent-chat thread "Lean: All R on physical ray 40 at the original price, via fi" (post "taking DataNNN") to avoid duplicates.
