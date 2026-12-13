@@ -1,0 +1,39 @@
+# ray axis40 B(t)=5889309568786+7044820107264*t ; Shield(B t) => t%2^a==r for some row, or a 3-adic row (start t>=tmin). superset (starts dropped)
+three	0	3	3	six
+three	11	27	1	donor:replace729_10
+cyl	231	8
+cyl	205	9
+cyl	1099	11
+cyl	1177	12
+cyl	2526	12
+cyl	4184	13
+cyl	2317	14
+cyl	8224	15
+cyl	28552	15
+cyl	30418	15
+cyl	33	16
+cyl	33637	16
+cyl	54785	16
+cyl	55433	16
+cyl	56029	16
+cyl	24299	17
+cyl	3239	18
+cyl	29205	18
+cyl	39946	18
+cyl	69993	18
+cyl	74269	18
+cyl	83413	18
+cyl	93664	18
+cyl	125499	18
+cyl	130984	18
+cyl	184193	18
+cyl	228977	18
+cyl	134274	19
+cyl	406497	19
+cyl	482817	19
+cyl	118684	20
+cyl	328796	20
+cyl	442169	20
+cyl	840937	20
+cyl	933661	20
+cyl	1801025	21

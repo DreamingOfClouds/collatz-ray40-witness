@@ -1,0 +1,13 @@
+{
+ "A": 12053527162642,
+ "S": 47552535724032,
+ "helpers": 19176,
+ "comps_used_full": 3352,
+ "labels": 19946,
+ "components": 3352,
+ "labels_sha": "95c6b47aa1e933a752b2695e108487d9ccb74eff352795f7f154bd8ae4846e1c",
+ "chainfiles": [
+  "sub/s/r1.txt",
+  "sub/s/r2w.txt"
+ ]
+}
