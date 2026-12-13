@@ -1,0 +1,93 @@
+{
+ "sha permits.json": true,
+ "sha used_helpers_closed.tsv": true,
+ "sha labels_pruned.txt": true,
+ "sha labels_closed.txt": true,
+ "sha edges_closed.tsv": true,
+ "sha leaves_rd.txt": true,
+ "sha wit_pruned.txt": true,
+ "manifest A,S,power": true,
+ "closed header": true,
+ "pruned header": true,
+ "closed comps sorted, contiguous from 0": true,
+ "closed forms distinct": true,
+ "anchor 0 = T^30(B), comp 0": true,
+ "anchor R1 = T^30(9B-1), comp 1": {
+  "ok": true,
+  "info": "R1=20"
+ },
+ "every closed label fits 76+6+14": {
+  "ok": true,
+  "info": "max a bits 75, max k 47, max c 12050"
+ },
+ "every closed label fits our 75+7+14 word (c + 2^14*(k + 2^7*a) < 2^96)": true,
+ "every pruned label fits 76+6+14": true,
+ "pruned labels in closed table with same component": true,
+ "closed slots < 2^16, pruned slots < 2^15": true,
+ "edge table: one row per closed slot": true,
+ "edge table: 0 bad edges, one head per component (head = first slot)": {
+  "ok": true,
+  "info": "slots 34934 heads 12051 bad 0 kinds {1: 12051, 3: 16658, 2: 6225}"
+ },
+ "helpers: 22883 rows, helper i = i-th non-head edge (canonical edge order)": true,
+ "helpers: no duplicate forms": true,
+ "leaves tile Z_2 exactly (DFS, low bit first, zero child first)": {
+  "ok": true,
+  "info": "91467 leaves, depth 25"
+ },
+ "R_d per depth matches manifest": true,
+ "leaves/depth match manifest+FORMAT": true,
+ "wit blocks = leaves_rd (same order)": true,
+ "every chain verifies (comp 1 -> 0, iter(d) equal, t = d)": {
+  "ok": true,
+  "info": "91467 leaves, 691476 hops, longest 42, bad 0"
+ },
+ "hops/longest match manifest+FORMAT": true,
+ "negative control: corrupted hop rejected": true,
+ "helpers re-priced: c < 2^30 B(z) for all z, c = 2098 mod 2304, never Raised, Y = 2^e 3^j": {
+  "ok": true,
+  "info": "max X bits 73, e in [19,69], j in [2,29]"
+ },
+ "permits: 641 entries, class counts": true,
+ "helper classes match manifest": {
+  "ok": true,
+  "info": {
+   "I": 21892,
+   "P": 790,
+   "F": 34,
+   "R": 167
+  }
+ },
+ "receipts": {
+  "matched": 22883,
+  "of": 22883,
+  "matched_by_kind": {
+   "I": 21892,
+   "P": 790,
+   "F": 34,
+   "R": 167
+  },
+  "unmatched_by_kind": {},
+  "example_unmatched": {},
+  "catalogue": "ruleR/src/Collatz/Community/Ledger snapshot (11 Dec)"
+ },
+ "summary": {
+  "A": 5889309568786,
+  "S": 7044820107264,
+  "R1": 20,
+  "closed": [
+   34934,
+   12051
+  ],
+  "pruned": [
+   30068,
+   12051
+  ],
+  "leaves": 91467,
+  "depth": 25,
+  "hops": 691476,
+  "maxchain": 42,
+  "helpers": 22883,
+  "fail": []
+ }
+}
