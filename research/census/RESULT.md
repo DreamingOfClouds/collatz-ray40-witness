@@ -205,3 +205,87 @@ in child r = 1 − (a mod 2).
 - **But du is not a sufficient state.** At the same du the control's descendants are 100–200× larger: mean desc8 is 1.42 against 0.007 at du = 1, and 8.5 against 0.41 at du = ∞.
 - So no rule of the form "du ≤ L ⇒ contraction" holds uniformly. The one-step graph sees whether hi can be reached next level, not how often it stays reachable.
 - The robust separating statistic is the hi-isolation / du = ∞ fraction, a frontier property, not a pointwise bound.
+
+---
+
+# Round 3 (anton's two-step rule): hi isolation over 2 to 4 steps
+
+About 25 CPU-min. Code is in census.c (`mstep`); round 2's version is kept as census_r2.c. New files: `ms.py` and the outputs
+`ms_ray40.txt`, `ms_control_mali.txt`, `ms_control_cyl20.txt`, plus the 79-byte records `r40m.bin`, `nb2mm.bin`, `nb2c3.bin`.
+
+## The rule, generalized, and validated
+**anton's backward rule, for any number of steps M.** Fix a label f = (a,k) and a bit prefix s of length m−1.
+- Push f forward along s; call the result y, with exponent e. The m-th bit b is then forced: y + 3^e·b must be odd.
+- f's only new partner at step m is a preimage of z = 3y+1 (exponent e+1) taken back along s. At each backward step there are two
+  options:
+  - even: p = 2z − 3^e·bit;
+  - odd: p = (2z−1)/3 − 3^(e−1)·bit, allowed only when (2z−1)/3 is an integer and odd.
+- Each surviving preimage is looked up in the parent table.
+- For m = 1 this gives (3a+1, k+1). For m = 2 it gives exactly (3a+2, k+1) and (9a+5, k+2), as anton said, because the odd option
+  never fires at the last backward step.
+
+**Validation.** For every node, the predicted set of closed M-step paths is compared with the forest's actual open-descendant mask:
+
+| | M = 2 | M = 3 and 4 (d = 25–30) |
+|---|---|---|
+| ray 40 | 0 mismatches over 725,610 nodes | 0 over 74,210 |
+| control (a) | 0 over 455,028 | 0 over 27,871 |
+| control (b) | 0 over 50,811 | — |
+
+**anton's control.** For t ≡ 469670 at d 20→22, the hi neighbours by path r = 0..3 are {16, 2497}, ∅, {16}, ∅. This is reproduced exactly
+(`witness/ray40_d20_t469670_ms2.txt`, lines starting "H" and "PATH"). Paths 0 and 2 close; 1 and 3 have hi isolated.
+
+## (a), (b): features at M = 2, d = 20–40
+- **A** = the number of the 4 grandchildren on which comp(hi) receives no join.
+- **B** = the number of distinct hi-neighbour classes, counted over the other grandchildren.
+
+| | du = 1: A = 0 / 1 / 2 | du = 1: B ≥ 8 | du ≥ 2: A = 0 | du ≥ 2: B ≥ 8 |
+|---|---|---|---|---|
+| ray 40 | 99.3% / 0.6% / 0.1% | **90%** | 94% | 84% |
+| control (a) | 73% / 16% / 11% | **2.4%** | 25% | 1.3% |
+
+**Mean desc8 at du = 1, A = 0:** 0.005 on ray 40 against 0.544 in control (a).
+
+## (c): prediction and the pointwise-separation test
+**Contraction per (A, B) feature, M = 2, k = 8** (numbers are depth cells with R_{d+8} < R_d, out of the total):
+
+| (A, B) | ray 40 | control (a) |
+|---|---|---|
+| A0 B1 | 21/21 | 16/16 |
+| A0 B2 | 20/21 | 3/17 |
+| A0 B3 | 19/21 | 3/17 |
+| A0 B4–7 | 21/21 | 4/17 |
+| A0 B8+ | 20/20 (643,382 → 3,480) | 16/17 |
+| A1 | 14–20 of 14–21 | 0/15–17 (A1 B8+: 7/14) |
+| A2 | 4–13 of 7–20 | 0/17 |
+| A3 | 4–8 of 8–17 | 0 |
+| A4 | 3/14 | 0/17 |
+
+At k = 4, ray 40 already fails in most A ≥ 2 cells, e.g. A2 B2 contracts in only 1 of 20 depths.
+
+- **No threshold on (A, B) separates the two forests pointwise.**
+  - The cells A0 with B = 2–7 hold the same features with the opposite outcome: ray 40 contracts in nearly every depth, while the control
+    expands in about 13 of 17 depths.
+  - Ray 40 itself expands in many A ≥ 2 cells at k = 4.
+- **What does hold.** "A = 0 and (B = 1 or B ≥ 8) ⇒ R_{d+8} < R_d" holds in essentially every depth cell in both forests.
+  - On ray 40 that cell holds 89% of nodes; in the control it holds 2–3%.
+  - So the separation lies in the frontier composition (B ≥ 8, i.e. many independent hi neighbours), not in a per-cell sign.
+
+## (d): M = 3 and 4 (d = 25–30)
+- **The longer horizon makes it worse.** The dominant M = 4 cell, A0 B8+, contracts on ray 40 in 6 of 6 depths (72,576 → 2,258 at k = 8),
+  but **expands in the control in 0 of 6** (13,511 → 38,972).
+- Under the M = 4 definition the control's frontier also looks "well-connected", yet it grows.
+- Every control (A4, B4) cell with ≥ 20 nodes expands at k = 8 except A0 B2 (3 of 6 depths).
+
+## Run lengths of hi isolation along open paths
+hirun = the number of consecutive steps with no join into comp(hi).
+
+| | runs of length 0 among completed runs | hazard of a hi join next step | open nodes at d = 25–35 with hirun ≥ 5 |
+|---|---|---|---|
+| ray 40 | 92% (426,488 of 462,843) | 0.93 after a join, about 0.4–0.6 by L ≥ 5 | 2% |
+| control (a) | 32% | 0.32, falling steadily to 0.13 (heavy tail) | 24%, with 1,817 nodes at ≥ 20 |
+| control (b) | — | flat at about 0.17 | — |
+
+**Reading.** On ray 40, comp(hi) receives a join almost every step. In the control it stays isolated for long, heavy-tailed stretches.
+That is the cleanest single contrast found, but it is again a frontier statistic. Each (A, B, depth) cell that both forests share still
+shows the opposite sign.
