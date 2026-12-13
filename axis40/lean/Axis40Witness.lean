@@ -14,11 +14,7 @@ of anton's landed `Axis40Helpers` (row `k` = line `k+2` of `used_helpers_closed.
 namespace CollatzConjecture.Axis40Witness
 open Row314TwoFamilyIndependentFootprints (Shield)
 
-/-- Anchor: label 0 (`T^30(B)`) lies in component 0. -/
-theorem G_lab0_comp : labC (lab G 0) = 0 := by decide +kernel
-
-/-- Anchor: label 20 (`T^30(9B-1)`) lies in component 1. -/
-theorem G_lab20_comp : labC (lab G 20) = 1 := by decide +kernel
+-- The anchors `G_lab0_comp`, `G_lab20_comp` are proved in `Axis40WitnessLabels`.
 
 /-- The label table has uniform depth 12 (`2^16` slots). -/
 theorem G_dep : Axis40FactoryWitness.treeDep G 12 = true := by decide +kernel
