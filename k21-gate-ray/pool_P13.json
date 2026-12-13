@@ -1,0 +1,26 @@
+{
+ "A": 165393231634,
+ "S": 880602513408,
+ "helpers": 99208,
+ "comps_used_full": 17152,
+ "labels": 104764,
+ "components": 17152,
+ "labels_sha": "edf251827bdf0d9759a460f4cf520df1b347fda135336a57c5604bf5b431c545",
+ "chainfiles": [
+  "k21/s/r1.txt",
+  "k21/s/r10.txt",
+  "k21/s/r11.txt",
+  "k21/s/r12.txt",
+  "k21/s/r13.txt",
+  "k21/s/r14.txt",
+  "k21/s/r15.txt",
+  "k21/s/r2.txt",
+  "k21/s/r3.txt",
+  "k21/s/r4.txt",
+  "k21/s/r5.txt",
+  "k21/s/r6.txt",
+  "k21/s/r7.txt",
+  "k21/s/r8.txt",
+  "k21/s/r9.txt"
+ ]
+}

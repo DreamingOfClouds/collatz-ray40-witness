@@ -1,0 +1,297 @@
+{
+ "A": 165393231634,
+ "S": 880602513408,
+ "v2S": 27,
+ "helpers": 99208,
+ "helper_source": "gen(dg=0,umax=99)",
+ "labels": 104764,
+ "components": 17152,
+ "labels_sha": "edf251827bdf0d9759a460f4cf520df1b347fda135336a57c5604bf5b431c545",
+ "R1": 11,
+ "leaves": 4000068,
+ "missing": 0,
+ "verdict": "CLOSED",
+ "leaves_rd_sha": "866571f7fbc8f4ffe5ce27d874fdde2ec69484ebfaebd74024ae7d5835094c5c",
+ "wit_sha": "c7bc6c60c3d5ecb02361f8a6a1e44432475c07540bd7dfc3644515442811eea3",
+ "used_labels": 54597,
+ "used_components": 17140,
+ "used_helpers": 63124,
+ "used_helper_kinds": {
+  "I": 62861,
+  "D": 263
+ },
+ "used_helpers_sha": "566d8903b1b42caaac260524ad517e5ca88c75450fca8952a50ef335d1ff25dd",
+ "rd": [
+  [
+   0,
+   1,
+   0
+  ],
+  [
+   1,
+   2,
+   0
+  ],
+  [
+   2,
+   4,
+   0
+  ],
+  [
+   3,
+   8,
+   0
+  ],
+  [
+   4,
+   16,
+   0
+  ],
+  [
+   5,
+   32,
+   0
+  ],
+  [
+   6,
+   63,
+   1
+  ],
+  [
+   7,
+   124,
+   2
+  ],
+  [
+   8,
+   244,
+   4
+  ],
+  [
+   9,
+   479,
+   9
+  ],
+  [
+   10,
+   943,
+   15
+  ],
+  [
+   11,
+   1858,
+   28
+  ],
+  [
+   12,
+   3651,
+   65
+  ],
+  [
+   13,
+   7190,
+   112
+  ],
+  [
+   14,
+   14123,
+   257
+  ],
+  [
+   15,
+   27625,
+   621
+  ],
+  [
+   16,
+   53568,
+   1682
+  ],
+  [
+   17,
+   102065,
+   5071
+  ],
+  [
+   18,
+   187480,
+   16650
+  ],
+  [
+   19,
+   319911,
+   55049
+  ],
+  [
+   20,
+   468473,
+   171349
+  ],
+  [
+   21,
+   525138,
+   411808
+  ],
+  [
+   22,
+   416644,
+   633632
+  ],
+  [
+   23,
+   268664,
+   564624
+  ],
+  [
+   24,
+   190537,
+   346791
+  ],
+  [
+   25,
+   163358,
+   217716
+  ],
+  [
+   26,
+   154760,
+   171956
+  ],
+  [
+   27,
+   150723,
+   158797
+  ],
+  [
+   28,
+   148054,
+   153392
+  ],
+  [
+   29,
+   144378,
+   151730
+  ],
+  [
+   30,
+   137484,
+   151272
+  ],
+  [
+   31,
+   124957,
+   150011
+  ],
+  [
+   32,
+   106046,
+   143868
+  ],
+  [
+   33,
+   85215,
+   126877
+  ],
+  [
+   34,
+   64573,
+   105857
+  ],
+  [
+   35,
+   46604,
+   82542
+  ],
+  [
+   36,
+   32187,
+   61021
+  ],
+  [
+   37,
+   21127,
+   43247
+  ],
+  [
+   38,
+   13317,
+   28937
+  ],
+  [
+   39,
+   8066,
+   18568
+  ],
+  [
+   40,
+   4780,
+   11352
+  ],
+  [
+   41,
+   2723,
+   6837
+  ],
+  [
+   42,
+   1518,
+   3928
+  ],
+  [
+   43,
+   782,
+   2254
+  ],
+  [
+   44,
+   387,
+   1177
+  ],
+  [
+   45,
+   152,
+   622
+  ],
+  [
+   46,
+   33,
+   271
+  ],
+  [
+   47,
+   0,
+   66
+  ]
+ ],
+ "open_cylinders": [],
+ "maxdepth": 47,
+ "maxchain_hops": 41,
+ "runs_merged": 736,
+ "pool": "P13 = full gen pool pruned to the full-pool components on chains r1..r15 (r14/r15 = components on full-pool fx2 witnesses of the cylinder-56 bush roots); P9 < P10 < P11 < P12 < P13",
+ "cylinder56": {
+  "leaves": 717994,
+  "pieces": 487,
+  "bush_roots_full_pool_then_P13": 144,
+  "note": "bush roots (classes mod 2^20..2^28 holding P11/P12-open residues) run with fx2 on the FULL gen pool, then re-run on P13 with byte-identical leaves; the rest on P11/P12"
+ },
+ "verify": {
+  "cyl56_leaves_all": 717994,
+  "sampled_old_leaves": 65551,
+  "hops": 4724321,
+  "failures": 0,
+  "tool": "bin/verify_sub.py (verify.py checks)",
+  "previous_full_verify_of_255_classes_on_P11": "3,282,074 leaves / 23,504,004 hops, 0 failures (re-indexed to P13 by (a,k); sampled 2% re-checked on P13)"
+ },
+ "recheck_used_helpers": {
+  "rechecked": 63124,
+  "kinds": {
+   "I": 62861,
+   "D": 263
+  },
+  "failures": 0
+ },
+ "negative_controls": {
+  "corrupted_hop": "verify.py AssertionError",
+  "corrupted_helper_X+2304": "recheck failures 1"
+ }
+}
