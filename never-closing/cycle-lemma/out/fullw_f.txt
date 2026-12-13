@@ -1,0 +1,12 @@
+0:-88 D=481 periodic=True small=R0(2 forms) anchor value -17 | -79:skip
+0:-88 D=482 periodic=True small=R0(2 forms) anchor value -25 | -79:skip
+0:-88 D=483 periodic=True small=R0(2 forms) anchor value -37 | -79:skip
+0:-3 D=481 periodic=True small=R0(4 forms) anchor value -5 | -129:skip
+0:-3 D=482 periodic=True small=R0(4 forms) anchor value -7 | -129:skip
+0:-3 D=483 periodic=True small=R0(4 forms) anchor value -10 | x=37:NEVER@+1314
+0:-32 D=481 periodic=True small=R0(2 forms) anchor value -7 | x=-10:NEVER@+1374
+0:-32 D=482 periodic=True small=R0(2 forms) anchor value -10 | 58:skip
+0:-32 D=483 periodic=True small=R0(2 forms) anchor value -5 | x=-8:NEVER@+1374
+1:-84 D=481 periodic=True small=R0(2 forms) anchor value -61 | x=88:CLOSE@+2
+1:-84 D=482 periodic=True small=R0(2 forms) anchor value -91 | x=88:CLOSE@+16
+1:-84 D=483 periodic=True small=R0(2 forms) anchor value -136 | 88:skip

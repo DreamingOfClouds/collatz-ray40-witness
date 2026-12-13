@@ -1,0 +1,12 @@
+0:-96 D=700 periodic=True small=R0(1 forms) anchor value -1 | x=-2:NEVER@+720
+0:-4 D=700 periodic=True small=R1(1 forms) anchor value -1 | x=-4:NEVER@+720
+1:-12 D=700 periodic=True small=R0(1 forms) anchor value 0 | x=-1:NEVER@+5646
+0:-96 D=701 periodic=True small=R0(1 forms) anchor value -1 | x=-2:NEVER@+720
+0:-4 D=701 periodic=True small=R1(1 forms) anchor value -1 | x=-4:NEVER@+720
+1:-12 D=701 periodic=True small=R0(1 forms) anchor value 0 | x=-1:NEVER@+5646
+0:-11 D=700 periodic=True small=R0(1 forms) anchor value -1 | x=-4:NEVER@+720
+0:-56 D=700 periodic=True small=R1(1 forms) anchor value -1 | x=-2:NEVER@+720
+0:-11 D=701 periodic=True small=R0(1 forms) anchor value -1 | x=-4:NEVER@+720
+0:-56 D=701 periodic=True small=R1(1 forms) anchor value -1 | x=-2:NEVER@+720
+1:-5 D=700 periodic=True small=R0(1 forms) anchor value 0 | x=-1:NEVER@+5646
+1:-5 D=701 periodic=True small=R0(1 forms) anchor value 0 | x=-1:NEVER@+5646

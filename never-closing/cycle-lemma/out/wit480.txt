@@ -1,0 +1,41 @@
+0:-96: singleton at value -1; settled at d=480 with x per phase {-1: -2}; depths D0..settle without a clean candidate: none; x used before settle: [-2]
+1:-30: singleton at -1: no settled witness (frozen partners hit every candidate x at some phase)
+0:-28: singleton at value -1; settled at d=480 with x per phase {-1: -2}; depths D0..settle without a clean candidate: none; x used before settle: [-2]
+0:-95: singleton at -1: no settled witness (frozen partners hit every candidate x at some phase)
+1:-24: singleton at value -1; settled at d=480 with x per phase {-1: -2}; depths D0..settle without a clean candidate: none; x used before settle: [-2]
+0:-22: singleton at -1: no settled witness (frozen partners hit every candidate x at some phase)
+1:-21: singleton at value -1; settled at d=480 with x per phase {-1: -2}; depths D0..settle without a clean candidate: none; x used before settle: [-2]
+0:-84: singleton at value -1; settled at d=480 with x per phase {-1: -2}; depths D0..settle without a clean candidate: none; x used before settle: [-2]
+0:-12: singleton at value -1; settled at d=480 with x per phase {-1: -2}; depths D0..settle without a clean candidate: none; x used before settle: [-2]
+1:-20: singleton at value 0; settled at d=480 with x per phase {0: -1}; depths D0..settle without a clean candidate: none; x used before settle: [-1]
+0:-64: singleton at value -1; settled at d=480 with x per phase {-1: -2}; depths D0..settle without a clean candidate: none; x used before settle: [-2]
+0:-11: singleton at value -1; settled at d=480 with x per phase {-1: -4}; depths D0..settle without a clean candidate: none; x used before settle: [-4]
+1:-15: singleton at -1: no settled witness (frozen partners hit every candidate x at some phase)
+0:-60: singleton at value -1; settled at d=480 with x per phase {-1: -2}; depths D0..settle without a clean candidate: none; x used before settle: [-2]
+0:-8: singleton at value -1; settled at d=480 with x per phase {-1: -2}; depths D0..settle without a clean candidate: none; x used before settle: [-2]
+1:-14: singleton at value -1; settled at d=480 with x per phase {-1: -4}; depths D0..settle without a clean candidate: none; x used before settle: [-4]
+0:-59: singleton at value -1; settled at d=480 with x per phase {-1: -2}; depths D0..settle without a clean candidate: none; x used before settle: [-2]
+0:-4: singleton at value -1; settled at d=480 with x per phase {-1: -4}; depths D0..settle without a clean candidate: none; x used before settle: [-4]
+1:-12: singleton at value 0; settled at d=480 with x per phase {0: -1}; depths D0..settle without a clean candidate: none; x used before settle: [-1]
+0:-56: singleton at value -1; settled at d=480 with x per phase {-1: -2}; depths D0..settle without a clean candidate: none; x used before settle: [-2]
+0:-1: singleton at value -1; settled at d=480 with x per phase {-1: -2}; depths D0..settle without a clean candidate: none; x used before settle: [-2]
+1:-9: singleton at value -1; settled at d=480 with x per phase {-1: -2}; depths D0..settle without a clean candidate: none; x used before settle: [-2]
+0:0: singleton at value 0; settled at d=480 with x per phase {0: -1}; depths D0..settle without a clean candidate: none; x used before settle: [-1]
+0:-53: singleton at value -1; settled at d=480 with x per phase {-1: -2}; depths D0..settle without a clean candidate: none; x used before settle: [-2]
+1:-8: singleton at value 0; settled at d=480 with x per phase {0: -1}; depths D0..settle without a clean candidate: none; x used before settle: [-1]
+0:-44: singleton at value -1; settled at d=480 with x per phase {-1: -2}; depths D0..settle without a clean candidate: none; x used before settle: [-2]
+0:1: singleton at -1: no settled witness (frozen partners hit every candidate x at some phase)
+1:-5: singleton at value 0; settled at d=480 with x per phase {0: -1}; depths D0..settle without a clean candidate: none; x used before settle: [-1]
+0:-43: singleton at value -1; settled at d=480 with x per phase {-1: -2}; depths D0..settle without a clean candidate: none; x used before settle: [-2]
+1:-72: singleton at value -1; settled at d=480 with x per phase {-1: -2}; depths D0..settle without a clean candidate: none; x used before settle: [-2]
+1:-2: singleton at value -1; settled at d=480 with x per phase {-1: -2}; depths D0..settle without a clean candidate: none; x used before settle: [-2]
+0:-39: singleton at value -1; settled at d=480 with x per phase {-1: -2}; depths D0..settle without a clean candidate: none; x used before settle: [-2]
+1:-63: singleton at -1: no settled witness (frozen partners hit every candidate x at some phase)
+1:-71: singleton at -1: no settled witness (frozen partners hit every candidate x at some phase)
+0:-30: singleton at value -1; settled at d=480 with x per phase {-1: -2}; depths D0..settle without a clean candidate: none; x used before settle: [-2]
+1:-44: singleton at value -1; settled at d=480 with x per phase {-1: -2}; depths D0..settle without a clean candidate: none; x used before settle: [-2]
+1:-36: singleton at value 0; settled at d=480 with x per phase {0: -1}; depths D0..settle without a clean candidate: none; x used before settle: [-1]
+0:-29: singleton at value -1; settled at d=480 with x per phase {-1: -2}; depths D0..settle without a clean candidate: none; x used before settle: [-2]
+1:-68: singleton at value 0; settled at d=600 with x per phase {0: -1}; depths D0..settle without a clean candidate: none; x used before settle: [-1]
+0:-71: singleton at value -1; settled at d=600 with x per phase {-1: -2}; depths D0..settle without a clean candidate: none; x used before settle: [-2]
+0:-16: singleton at value -1; settled at d=600 with x per phase {-1: -2}; depths D0..settle without a clean candidate: none; x used before settle: [-2]
