@@ -1,0 +1,17 @@
+{
+ "A": 605694488338,
+ "S": 3522410053632,
+ "helpers": 44032,
+ "comps_used_full": 7528,
+ "labels": 45291,
+ "components": 7528,
+ "labels_sha": "789b4d2dadf699b2c4b846a814f40c7ecbeabf332a820fdc7ba8f70fe57a8bac",
+ "chainfiles": [
+  "k23/s/r1.txt",
+  "k23/s/r2.txt",
+  "k23/s/r3.txt",
+  "k23/s/r4.txt",
+  "k23/s/r5.txt",
+  "k23/s/r6.txt"
+ ]
+}
