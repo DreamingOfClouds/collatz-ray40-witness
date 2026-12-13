@@ -133,3 +133,75 @@ Mean desc4 is 0.13–0.25 and mean desc8 is 0.01–0.05.
 - The per-coarse-type aggregate R_{d+8} < R_d holds in every cell at d = 25–35. Over d = 20–40 it fails only in the 2 cells (−3,36) and (+12,24), and it fails more often at k = 4.
 - The negative control fails the aggregate rule massively, as required. But it does so while carrying the same coarse and bucket types with the opposite contraction.
 - So contraction is a property of the pool's frontier, not of (pair, gap, join record). A provable uniform rule needs a state variable these types lack; the |hi| correlate suggests something like hi-side helper reachability.
+
+---
+
+# Round 2 (anton's correction): one-step equalities and anchor distance
+
+About 9 CPU-min. census.c now also does the one-shifted-lookup analysis; round 1's version is kept as census_r1.c.
+New files: `eqan.py`, the outputs `eq_ray40.txt`, `eq_control_mali.txt`, `eq_control_cyl20.txt`, and the 68-byte records
+`r40eq.bin`, `nb2meq.bin`, `nb2ceq.bin`.
+
+## Control of the implementation (anton's facts verified)
+**Method.** At an open node, the labels are indexed by (a,k). For each label we look up (3a+1, k+1); a hit is a new equality
+in child r = 1 − (a mod 2).
+- **The one-step rule is exact.** "Child r closes iff the anchors are connected using bit-r equalities" agrees with the forest on every
+  child: ray 40 has **0 mismatches in 1,451,220** child checks (d = 20–40), and the controls have 0 in 910,056 and 0 in 101,622.
+**anton's t ≡ 469670 replay, reproduced exactly:**
+- **d = 20:** 103 (bit 0) and 106 (bit 1) intercomponent joins. comp(hi) has no incident join in either bit, so du = ∞.
+- **d = 21:** 88 and 93 intercomponent joins. Both bits close along 0–16–1 (d0 = d1 = 2, common component 16).
+- **Bit r = 0 path:** (33614701881319043, 36) in class 16 ~ (100844105643957130, 37) in class 0, and
+  (302532316931871373, 38) in class 16 ~ (907596950795614120, 39) in class 1.
+- **Bit r = 1 path:** (100844105643957106, 37) in class 0 ~ (302532316931871319, 38) in class 16, and
+  (33614701881319042, 36) in class 16 ~ (100844105643957127, 37) in class 1.
+**Saved tables in witness/:**
+- `ray40_d21_t469670_eq.txt`: the d = 21 state, plus all 212 equalities ("E bit r …") and the summary line;
+- `ray40_d20_t469670_eq.txt`: the same for d = 20;
+- `ray40_d22_t469670_child.txt` and `ray40_d22_t2566822_child.txt`: the two reconstructed d = 21 child tables, as full states.
+
+## Definitions
+- **d_r**, per child bit r: the shortest path from comp(lo) to comp(hi) in the component graph whose edges are bit-r equalities, counted
+  as the number of joins. It is finite iff child r closes. This is (a).
+- **du**, the anchor distance: the same path length using the union of both bits' edges. 255 means disconnected.
+  - For a child that does not close, its anchor distance in the sense of (b) is the du of that child node, whose edges are the
+    "potential joins one level deeper". The record of each node at depth d+1 carries it.
+  - du is exact as a proxy in one direction: du = ∞ forces 2 live children.
+- **common**: both bits close, and their anchor-connected component sets share a non-anchor component.
+
+## Results (open nodes; ray 40 at d = 20–40; control (a) is n ≡ 3765 mod 4096; control (b) is n ≡ 995287 mod 2^20)
+
+| du | ray-40 share | ray-40 n0/n1/n2 | ray-40 p_child | ray-40 mean desc8 | control (a) share | control (a) p_child | control (a) mean desc8 |
+|---|---|---|---|---|---|---|---|
+| 1 | 78.1% | 325981 / 240573 / 0 | 0.21 | 0.007 | 58.0% | 0.31 | 1.42 |
+| 2 | 11.3% | 5346 / 32099 / 44657 | 0.74 | 0.029 | 3.7% | 0.92 | 4.54 |
+| 3 | 2.6% | 77 / 2524 / 16373 | 0.93 | 0.054 | 0.4% | 0.98 | 6.39 |
+| 4 and up | 1.4% | 1 / 223 / 9698 | 0.99 | 0.06 | 0.1% | 1.00 | 7–10 |
+| ∞ | **6.6%** | 0 / 0 / 48058 | 1.00 | 0.41 | **37.9%** | 1.00 | 8.50 |
+
+- **Control (b):** du = ∞ for 47.0% of nodes and du = 1 for 49.4%.
+- **comp(hi) has no join in either bit:** 0.9% of nodes on ray 40, against 27.0% in (a) and 38.4% in (b).
+- **Worst desc8 by du on ray 40:** 31 for du = 1, 38 for du = 2, 77 for du = ∞.
+- **Closing paths are short.** Per-bit d_r on ray 40:
+
+  | d_r | 1 | 2 | 3 | 4 | 5+ | ∞ |
+  |---|---|---|---|---|---|---|
+  | child bit classes | 853,767 | 73,219 | 9,579 | 1,415 | 249 | 512,991 |
+
+**(c) Predictive power.**
+- **"Both bits connect the anchors" ⇔ 0 live children** is exact, i.e. a tautology of the one-step rule.
+  - On ray 40 that is 331,405 nodes. 331,074 of them close through a common non-anchor component, and in 287,213 both closings are direct (d_r = 1).
+  - A common component adds nothing beyond closure.
+- **du as a pointwise predictor:**
+  - du = 1 forces ≤ 1 live child, exactly.
+  - du ≥ 2 almost always means 2 live children. Only 5,424 of 159,056 ray-40 nodes with du ≥ 2 have 0 live, and their closings need ≥ 2 joins in one bit.
+  - So a bound "du ≤ L" predicts 0 live children only through du = 1, and even then 42% of those nodes keep 1 live child.
+- **Descendants.** On ray 40, R_{d+8} < R_d holds in every (du class, depth) cell except one (du = 4); at k = 4 it fails in 13 cells, 8 of them du = ∞.
+  - In control (a), R_{d+8} ≥ R_d in 16 of 17 du = 1 cells (102,899 → 145,954), in all 17 du = 2, du = 3 and du = ∞ cells, and in 28 of 33 du ≥ 4 cells.
+
+## Does a small anchor-distance bound separate ray 40 from the control?
+- **Partly.** The frontier composition differs strongly:
+  - ray 40 is 78% du = 1 with only 6.6% du = ∞ (0.9% hi-isolated);
+  - the control is 49–58% du = 1 with 38–47% du = ∞ (27–38% hi-isolated).
+- **But du is not a sufficient state.** At the same du the control's descendants are 100–200× larger: mean desc8 is 1.42 against 0.007 at du = 1, and 8.5 against 0.41 at du = ∞.
+- So no rule of the form "du ≤ L ⇒ contraction" holds uniformly. The one-step graph sees whether hi can be reached next level, not how often it stays reachable.
+- The robust separating statistic is the hi-isolation / du = ∞ fraction, a frontier property, not a pointwise bound.
