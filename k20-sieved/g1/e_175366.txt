@@ -1,0 +1,2 @@
+R1 1 leaves 10 missing 0 nodes 37
+hist: 19:1 21:2 22:3 23:1 24:1 25:2

@@ -1,0 +1,2 @@
+R1 1 leaves 21 missing 0 nodes 58
+hist: 19:1 20:2 21:3 22:7 23:4 24:4

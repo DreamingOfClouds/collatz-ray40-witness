@@ -1,0 +1,26 @@
+== positive
+OK hull (no 3-adic row), cyl 492 | chain 241977 off 4792 | off avoid hull, exact tiling, wit L-lines match
+== neg1: one chain leaf moved into off.tsv (must FAIL: off leaf meets hull)
+FAIL off leaf meets hull: 76864 23
+rc 1
+== neg2: one off leaf dropped (must FAIL: Kraft)
+FAIL Kraft sum 127/128
+rc 1
+== neg3: one chain leaf dropped (must FAIL: Kraft)
+FAIL Kraft sum 8388607/8388608
+rc 1
+== neg4: one child half of an off leaf added (must FAIL: overlap)
+FAIL overlap 0000000 00000000
+rc 1
+== neg5: hull with a 3-adic row (must FAIL: wrong checker)
+FAIL 3-adic rows present (use chk_sieved.py): [(0, 27)]
+rc 1
+== neg6: one hop corrupted (u -> u+1) in the first ~2000 lines (whole blocks) of the wit (must FAIL)
+rc 1 AssertionError: (76864, 23)
+verified leaves 223 hops 1781 R1 1
+== neg7: one used helper X -> X+2304 (must report 1 failure)
+rechecked 14457 kinds {'I': 14380, 'D': 77} failures 1
+rc 1
+== neg8: helpers re-priced against the k21 buyer (wrong ray; must report failures)
+rechecked 14457 kinds {'I': 14380, 'D': 77} failures 2207
+rc 1

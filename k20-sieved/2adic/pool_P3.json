@@ -1,0 +1,16 @@
+{
+ "A": 385543859986,
+ "S": 440301256704,
+ "helpers": 21214,
+ "comps_used_full": 6776,
+ "labels": 25811,
+ "components": 6776,
+ "labels_sha": "50555841ea763a75eeb86b39d4ddcc1bdc35b6e62c2108fd749fd9fc20a5644c",
+ "chainfiles": [
+  "k20/s/r1.txt",
+  "k20/sieved/s/h1.txt",
+  "k20/sieved/s/h2.txt",
+  "k20/sieved/s/h3.txt",
+  "k20/sieved/s/b1.txt"
+ ]
+}
