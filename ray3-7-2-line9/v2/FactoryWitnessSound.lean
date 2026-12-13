@@ -132,24 +132,24 @@ theorem hcert_of_shards_fit {A S e i1 : ℕ} (G CS : Tr) (roots : List (ℕ × �
 
 /-! ## Edge tables: `LabelsSoundFit` from listed helpers -/
 
-/-- Uniform depth `D` of a lookup tree. -/
+/-- Uniform depth `D` of a lookup tree (structural in the tree only). -/
 def treeDep : Tr → ℕ → Bool
-  | .L _, 0 => true
-  | .N a b, d+1 => treeDep a d && treeDep b d
-  | _, _ => false
+  | .L _, d => Nat.beq d 0
+  | .N a b, d => Nat.blt 0 d && treeDep a (d - 1) && treeDep b (d - 1)
 
-theorem get_mod : ∀ (D : ℕ) (t : Tr) (i : ℕ), treeDep t D = true → t.get i = t.get (i % 2 ^ D)
-  | 0, .L x, i, _ => rfl
-  | 0, .N a b, i, h => by simp [treeDep] at h
-  | d+1, .L x, i, h => by simp [treeDep] at h
-  | d+1, .N a b, i, h => by
+theorem get_mod : ∀ (t : Tr) (D i : ℕ), treeDep t D = true → t.get i = t.get (i % 2 ^ D)
+  | .L x, D, i, h => rfl
+  | .N a b, D, i, h => by
     simp only [treeDep, Bool.and_eq_true] at h
+    obtain ⟨⟨h0, ha⟩, hb⟩ := h
+    obtain ⟨d, rfl⟩ : ∃ d, D = d + 1 := ⟨D - 1, by have := Nat.blt_eq.mp h0; omega⟩
+    simp only [Nat.add_sub_cancel] at ha hb
     have h1 : i % 2 ^ (d+1) % 2 = i % 2 :=
       Nat.mod_mod_of_dvd i (dvd_pow_self 2 (Nat.succ_ne_zero d))
     have h2 : i % 2 ^ (d+1) / 2 = i / 2 % 2 ^ d := by
       rw [pow_succ', Nat.mod_mul_right_div_self]
     simp only [Ray40Witness.Tr.get, h1, h2]
-    rw [← get_mod d a (i / 2) h.1, ← get_mod d b (i / 2) h.2]
+    rw [← get_mod a d (i / 2) ha, ← get_mod b d (i / 2) hb]
 
 /-- Label indices wrap modulo the table size `2^(D+4)`. -/
 theorem lab_mod {G : Tr} {D : ℕ} (hG : treeDep G D = true) (i : ℕ) :
@@ -160,7 +160,7 @@ theorem lab_mod {G : Tr} {D : ℕ} (hG : treeDep G D = true) (i : ℕ) :
   have h2 : i % 2 ^ (D + 4) % 16 = i % 16 :=
     Nat.mod_mod_of_dvd i ⟨2 ^ D, e16⟩
   unfold lab
-  rw [h1, h2, ← get_mod D G (i / 16) hG]
+  rw [h1, h2, ← get_mod G D (i / 16) hG]
 
 theorem blt_true {a b : ℕ} (h : Nat.blt a b = true) : a < b := Nat.blt_eq.mp h
 
