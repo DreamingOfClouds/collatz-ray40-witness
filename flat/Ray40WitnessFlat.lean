@@ -1,4 +1,5 @@
 import Collatz.Community.Ledger.Ray40WitnessFast
+import Collatz.Community.Ledger.FactoryWitnessSound  -- reuse its generated Tr.get.eq_1 (server name-clash check)
 
 /-! # Ray-40 witness checker with flat label tables
 
