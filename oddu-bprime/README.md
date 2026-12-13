@@ -161,3 +161,50 @@ The forests are ray-level (ray labels, fx4 prefix-restricted to the cylinder, he
 - **Checks** (`lr/ou_check.sh R A RUN...`, output in `v_a_r.txt`): verify_sub verified = total = leaf lines for each cylinder (e.g. 190,612 hops on 703); `tile.py` exact; `used.py` then `gate/bin/recheck.py ... 275468545810 220150628352`. Shard-format fit was not measured. Indicative only: `used_components` from used.py (may not be the same count as LR's §3 figure) exceeds 4,096 for 703 (8,198), 2699 (6,611), 2231 (4,599), 470 (4,382), 2354 (4,282); 14831 has 3,590 and 4774 has 3,993.
 - **Data** (`lr/ODDU/`, gzipped): `l_<run>.txt.gz` leaves, `w_<run>.txt.gz` witnesses, `u_<a>_<r>.tsv.gz` used helpers with provenance, `o_/e_/x_` fx4 stdout/stderr/rc, `v_<a>_<r>.txt` checks. BA.lab is not stored: regenerate with `python3 -I conn/lab.py BA.tsv 275468545810 220150628352 BA.lab`.
 - **Ops.** About 27 CPU-min (summed user time), ≤ 3 processes, all under `timeout`. Two runs were auto-backgrounded by the harness after 180 s (the 5396/2130/2231 batch, under timeout 570, and a `caffeinate -w` wait helper); a Monitor until-loop watcher was also started and stopped (its pgrep matched itself). All finished or were stopped, and every later call was kept under 170 s wall. One self-inflicted loss: on the case-insensitive filesystem a merge file `L_14_619.txt` truncated `l_14_619.txt`; 619 was rerun (4 s) and the script now writes `ml_/mw_`.
+
+## §OU2 (agent OU2, 13 Dec): the 836 cylinders with a ≥ 15, all closed; non-591 odd-u mass 100% closed
+Computed, exact integers, own code (`python3 -I`), price e = 30, same ray-level pool BA.tsv (sha256 7aad7e2f…, labels regenerated: 386,431 in 132,258 components, sha256 576de019…). Nothing is Lean-checked. No posts, no parts, no Lean.
+As in §OU, the forests are ray-level (ray labels, prefix-restricted to the cylinder, helpers re-priced against the ray (A, S)), so no per-cylinder pool and no inheritance step (AC §2) is needed.
+
+**TL;DR.** All 836 hull cylinders with a ≥ 15 closed: **126,732 leaves, max depth 56, 382,569 units (15.03%)**. With LR's 8 and OU's 20: **864 cylinders, 2,020,969 / 2,545,257 = 79.40% of the odd-u Shield mass = 100% of the non-591 mass.** The only open hull cylinder is 295/2^9 (gate 591 mod 2^10, 20.60%), skipped as others'.
+- **Checks, 0 failures.**
+  - verify_sub (SAMPLE 1, 3 workers) on every leaf chain: 126,732 leaves, 965,056 hops.
+  - Exact tiling of each of the 836 cylinders (`lr/ou2_tile.py`, same test as `tile.py`).
+  - Full Fit re-price of the 60,707 used helpers (60,207 I / 500 D, 544 receipts) by recheck.py against the ray (A, S).
+  - The stored leaf files and witness "L res d" lines pair one-to-one in order (126,732, 0 mismatches), so tiling and verify_sub cover the same leaf set.
+  - Negative controls: one mutated chain hop fails verify_sub; X+2304 on one helper gives recheck failures 1.
+  - Max depth 56 = LIMIT is not truncation: fx5 tests closure before the limit, and every run logged missing 0.
+  - Path scan (/Users, /private, user name, scratchpad, repo_clones) over lr/ODDU (plain and gz), this section and the new scripts: 0 hits.
+- **Union over all 864 closed cylinders:** 303,304 leaves, 75,679 distinct used helpers, 544 receipts.
+- **No cylinder failed to close.** 0 OPEN at LIMIT 56, so no deep reruns were needed.
+
+| a | cylinders | units | leaves | max depth |
+|---|---|---|---|---|
+| 15 | 15 | 122,880 | 22,836 | 38 |
+| 16 | 17 | 69,632 | 11,739 | 38 |
+| 17 | 36 | 73,728 | 12,896 | 40 |
+| 18 | 46 | 47,104 | 21,010 | 40 |
+| 19 | 51 | 26,112 | 9,586 | 45 |
+| 20 | 76 | 19,456 | 7,263 | 39 |
+| 21 | 79 | 10,112 | 3,124 | 40 |
+| 22 | 100 | 6,400 | 7,998 | 43 |
+| 23 | 114 | 3,648 | 1,785 | 40 |
+| 24 | 137 | 2,192 | 27,989 | 56 |
+| 25 | 162 | 1,296 | 494 | 43 |
+| 26, 28 | 3 | 9 | 12 | 33 |
+
+- **The one fat cylinder: 7679012/2^24** (16 units). It needs 23,467 leaves at depths 30–56, closing at exactly the LIMIT 56 (2 leaves at depth 56).
+  - It was split into 7679012, 24456228, 41233444 mod 2^26 (7,555 / 4,709 / 4,670 leaves) and the four mod 2^28 children of 58010660.
+  - It is 18.5% of all OU2 leaves for 0.0006% of the odd-u Shield mass. A depth-56 forest is the deepest seen on this ray (§OU: 52), so it is the first candidate for a different route if Lean size matters.
+- **Other large ones:** 29559/15 (6,665 leaves, 4 runs mod 2^17), 3759/16 (6,350), 1201700/22 (5,510, depth 43), 64278/18 (5,196, 4 runs mod 2^20), 29446/18 (4,849). 935174/20 was split into 4 runs mod 2^22.
+- **Leaves above their cylinder.** 210 leaves close at depth d < a. Example depths 11–17: the node is already joined above the cylinder prefix. Each such leaf is recorded as a fx5 leaf "res 2^d" with res = r mod 2^d, and is clipped to its run-cylinder for the tiling. The chain is verified at depth d, which covers the cylinder. No (res, d) leaf is duplicated across runs.
+- **Tool.**
+  - `r3x/fx5.c` is fx4 wit mode looped over a cylinder list in one process, with one label load. It has a monotonic wall cap; a cylinder still running at the cap is aborted and its partial leaves and witness are truncated.
+  - Its output is byte-identical to the stored fx4 runs on 619/14 and 4253/14.
+  - Driver: `lr/ou2.py` (3 fx5 processes, round-robin lists, LIMIT 56, WALL 125 s). An aborted cylinder is split 4-ways if it reached > 3,000 nodes, and requeued otherwise. 8 batches in all.
+- **Not measured:** per-cylinder used-helper sets and shard-format fit. `used.py` was run once over the union, so the 60,707 helpers are the union's BFS-tree helpers. A per-cylinder Lean module needs its own `used.py` run on its batch witness subset (map in `res.tsv`).
+- **Data** (`lr/ODDU/ou2/`, gzipped, 9.6 MB):
+  - `l_/w_/o_/c_/e_b<k>_<p>.txt.gz` are the batch leaves, witnesses, fx5 logs, cylinder lists and stderr (empty). `res.tsv.gz` maps run-cylinder to batch.
+  - `cyl_ou2.tsv.gz` gives, per hull cylinder, units, leaves, max/min depth and runs. `u_ou2.tsv.gz` holds the used helpers with provenance. `v_ou2.txt` holds the check outputs.
+  - Re-check with `python3 -I lr/ou2_tile.py lr/ODDU/ou2 ghrepo/sieve/hull_oddu.tsv OUT`. BA.lab is not stored (regenerate as in §OU).
+- **Ops.** About 33 CPU-min (summed user time): forests 31, checks 1. At most 3 fx5 processes, all under `nice -n 15` and `timeout`, with every call under 170 s wall. No background processes. Memory per fx5 is about 1 GB by allocation (57 levels × 386k labels × 44 B; RSS not measured).

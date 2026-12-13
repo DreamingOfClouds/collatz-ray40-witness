@@ -1,0 +1,6 @@
+worker 0/3 verified leaves 42244 (cyl56 0, sampled old 42244) hops 321458 of total leaves 126732
+worker 1/3 verified leaves 42244 (cyl56 0, sampled old 42244) hops 321645 of total leaves 126732
+worker 2/3 verified leaves 42244 (cyl56 0, sampled old 42244) hops 321953 of total leaves 126732
+tiling ok: 836 cylinders, units 382569 run-cylinders 851 raw leaf lines 126732 distinct leaves 126732 leaves above their run-cylinder 210 max depth 56
+used_labels 61106 used_components 23493 used_helpers 60707 labels 386431 max_label_bits 78 max_k 49
+rechecked 60707 kinds {'I': 60207, 'D': 500} failures 0 (negative controls: verify_sub on a mutated C line -> AssertionError; recheck X+2304 on row 1 -> failures 1)
