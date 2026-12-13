@@ -1,0 +1,514 @@
+{
+ "A": 5004055690642,
+ "S": 2972033482752,
+ "v2S": 24,
+ "labels_full": "labels_P10.txt",
+ "labels_full_sha": "a2774c6da6499112c6bcf0c0a182058ee58c589f00e34e32500747428b3eac4d",
+ "pool": "pool_P10.json",
+ "helpers": 58711,
+ "pruned": {
+  "labels": 41800,
+  "components": 10913,
+  "R1": 10,
+  "max_a_bits": 76
+ },
+ "leaves": 2928448,
+ "nodes": 5857275,
+ "R_d": [
+  [
+   0,
+   1,
+   0
+  ],
+  [
+   1,
+   2,
+   0
+  ],
+  [
+   2,
+   4,
+   0
+  ],
+  [
+   3,
+   8,
+   0
+  ],
+  [
+   4,
+   16,
+   0
+  ],
+  [
+   5,
+   32,
+   0
+  ],
+  [
+   6,
+   64,
+   0
+  ],
+  [
+   7,
+   128,
+   0
+  ],
+  [
+   8,
+   256,
+   0
+  ],
+  [
+   9,
+   511,
+   1
+  ],
+  [
+   10,
+   1022,
+   0
+  ],
+  [
+   11,
+   2042,
+   2
+  ],
+  [
+   12,
+   4072,
+   12
+  ],
+  [
+   13,
+   8117,
+   27
+  ],
+  [
+   14,
+   16108,
+   126
+  ],
+  [
+   15,
+   31784,
+   432
+  ],
+  [
+   16,
+   61614,
+   1954
+  ],
+  [
+   17,
+   114671,
+   8557
+  ],
+  [
+   18,
+   196312,
+   33030
+  ],
+  [
+   19,
+   288172,
+   104452
+  ],
+  [
+   20,
+   341521,
+   234823
+  ],
+  [
+   21,
+   328584,
+   354458
+  ],
+  [
+   22,
+   282354,
+   374814
+  ],
+  [
+   23,
+   236921,
+   327787
+  ],
+  [
+   24,
+   199319,
+   274523
+  ],
+  [
+   25,
+   170005,
+   228633
+  ],
+  [
+   26,
+   144563,
+   195447
+  ],
+  [
+   27,
+   121533,
+   167593
+  ],
+  [
+   28,
+   99886,
+   143180
+  ],
+  [
+   29,
+   79818,
+   119954
+  ],
+  [
+   30,
+   61729,
+   97907
+  ],
+  [
+   31,
+   45783,
+   77675
+  ],
+  [
+   32,
+   32416,
+   59150
+  ],
+  [
+   33,
+   21537,
+   43295
+  ],
+  [
+   34,
+   13828,
+   29246
+  ],
+  [
+   35,
+   8782,
+   18874
+  ],
+  [
+   36,
+   5695,
+   11869
+  ],
+  [
+   37,
+   3630,
+   7760
+  ],
+  [
+   38,
+   2323,
+   4937
+  ],
+  [
+   39,
+   1418,
+   3228
+  ],
+  [
+   40,
+   812,
+   2024
+  ],
+  [
+   41,
+   478,
+   1146
+  ],
+  [
+   42,
+   292,
+   664
+  ],
+  [
+   43,
+   157,
+   427
+  ],
+  [
+   44,
+   86,
+   228
+  ],
+  [
+   45,
+   35,
+   137
+  ],
+  [
+   46,
+   6,
+   64
+  ],
+  [
+   47,
+   0,
+   12
+  ]
+ ],
+ "maxchain": 54,
+ "leaves_rd_sha": "879fef6a01025b8eea37d164e535cb65e248f78d3e9d599a4c7aee530adc1ba7",
+ "wit_sha": "6a67bfaf15e54baf6c7464c580a571709592007e67d19b06b70ab6a7669e7cdd",
+ "frozen_format_fits": false,
+ "format": "WIDE (shardgen_wide.py: comp 14b, label idx 16b, word 128b)",
+ "shards": {
+  "Ray29WitnessChecker.lean": "4335f5055819e215aed34d4e333c41188ba1bb0f5b89909e258d5caa1f3fd316",
+  "Ray29WitnessData001.lean": "8645c1ecc0f902c228be85ff464f6f8dcd1209f8a093d4de9d02b2d31718784e",
+  "Ray29WitnessData002.lean": "c90bff43a9505f61a8e789c96f3856cda2f6b9ee93a948778d928a80600f32c0",
+  "Ray29WitnessData003.lean": "dd63fdbcdc265fe2938501e53e0ec98384efc930e1d919f5e3db21f7e0eecbcb",
+  "Ray29WitnessData004.lean": "a59e8bf2f975b53709b7811421b137809d3e97c97020c7bb5c64c2638d0875a7",
+  "Ray29WitnessData005.lean": "30faa654f85e7c40fe24c34d3398b238cd583edec8d1aec8845c8413dee497ce",
+  "Ray29WitnessData006.lean": "6b9bd2601dfa830014df5bdf0d0389947fafbd6da9d22e88ccf79586acca3114",
+  "Ray29WitnessData007.lean": "1019eeae9deadc8e10850d421d54e126c0a1ad74a9b511be9b7a6b59f9767f6d",
+  "Ray29WitnessData008.lean": "fc8f4ae451ba126ff6f0ed0d61f6eceb406f333db92b13ece7728c1dcb38e3ce",
+  "Ray29WitnessData009.lean": "6c42540d7e3dd21737de1f777dac2d66a6f5af4749236b1f9d4039976b27fdd8",
+  "Ray29WitnessData010.lean": "1710e4d936c750fb6cb47ba5006b8793d5cbb11a18086a4603848337e5bd7b62",
+  "Ray29WitnessData011.lean": "bf263ae820d208239fdab12c2d95861c79dedd7bb3ecb5fa111f33ade6867a4a",
+  "Ray29WitnessData012.lean": "eca5bfe52c5d9087c9b162126003fea0a9811d1925ef44f40a4f543aaf7d70cc",
+  "Ray29WitnessData013.lean": "1446dcd4c027c863583bb23900fae14479a3c8bc8c235ba33b6cd02e8ea7d2db",
+  "Ray29WitnessData014.lean": "353d4bb2305a53be0124a00952cad86cbae86747690ab4e567e4e3d99f838817",
+  "Ray29WitnessData015.lean": "699cac6460271c2aa0a1d90f6d7228c670d9723816a3a66fc110b3ad0d553203",
+  "Ray29WitnessData016.lean": "926bc55c753594eea0a3f73de2cc21c8a3d2c2d8f1c5c7acadadefdce44eaf4e",
+  "Ray29WitnessData017.lean": "32333b2d9503d3c5103f7b39810cc38dc871a02a43409da1cb53a82835625dcc",
+  "Ray29WitnessData018.lean": "3fb363b6a1c6ccdce8135a0075b3f9f0011aa7d2194b9c547f41bc9b690e834d",
+  "Ray29WitnessData019.lean": "3586ce1a99e63ebe44772584a9a752d5ed765da16ac8dab444fd9f16304951c5",
+  "Ray29WitnessData020.lean": "62b35abd8be55cff0187ada6c9e35b2dd566103897c089768d0db67d9f799063",
+  "Ray29WitnessData021.lean": "a65e01614969db10a6aba296e805cc940937ef60ec047fa7dba1f067c7ba1c5b",
+  "Ray29WitnessData022.lean": "4f2c16e245a4210380df2ade9400e0f30a350f6be4c8be80cb474234145cf967",
+  "Ray29WitnessData023.lean": "bdfb081d4daed4547108403fc26b0c4d70157459c4a82e14dfd20261c92444fa",
+  "Ray29WitnessData024.lean": "8eff7860a07089aab1c2384045b246d8019a8a28f314e3f0bcac59375436adcd",
+  "Ray29WitnessData025.lean": "1f7bbaf24e6d0246fffddb6c5bd0b0bf324a18d37b3162594d2e8869806f1cb3",
+  "Ray29WitnessData026.lean": "fd49ae5ac70773eb96119188f02e815446e5c2ad1204e1f306d8cc5f504285fd",
+  "Ray29WitnessData027.lean": "39be21cfdedc1a7348fa26625664854bec0b05573ccdc4518e1c5cdb1acf292c",
+  "Ray29WitnessData028.lean": "0970160d00ca935f074a24a0a3c57f945b4191ec4e7f1b64098ab04e444600ac",
+  "Ray29WitnessData029.lean": "1256cba549c3052039de29461868b5c0d985da8593aee35b2ec239f49afdb859",
+  "Ray29WitnessData030.lean": "71d5f6893014d033c1ff2d0f9835b1b09c1228879e81a0af6e7183cd33e9adb1",
+  "Ray29WitnessData031.lean": "a5e8febe4f3b44c2a7b76fbc7e4fcff84b35fc63fe40f8f4570f23e448c85b96",
+  "Ray29WitnessData032.lean": "77eed2a55e7ec73252d66c17f3d09b18ce2a46544ac6dc9c1f2fe96a81f1b1b9",
+  "Ray29WitnessData033.lean": "7c1d15f7de54a70c3b517aa419bcd7edadeba860d0af3ce9094be97412c8de96",
+  "Ray29WitnessData034.lean": "1ac7c64ac3e3debfc7b0d8e9519544ec3a70be98ca92e5d2ed8dc6ecfcd553fb",
+  "Ray29WitnessData035.lean": "32bcc9a8472d61458fc54aa58e7a82e1297c81c0e0b4db219785dc71ae94f860",
+  "Ray29WitnessData036.lean": "5cb051f885b9b785543ec9923b84aff97c4931562b40ae595577215fe3577251",
+  "Ray29WitnessData037.lean": "b1f503318489976016042f9fb0f8c5f2a741bceae7b6b14ab2d7ddf112c276f6",
+  "Ray29WitnessData038.lean": "e06ef0b7ff42f8fcef0939b290aafbfbfa4a7baa55a778929528e66b7180c791",
+  "Ray29WitnessData039.lean": "27a3220e504dc03c01fb016deda5ff80a5e018cada1399e02209a1430cb0fa65",
+  "Ray29WitnessData040.lean": "8aff6b50957f6dc88eef041ab8f23262b91afb34e1ed202a6b559fb0396c0a76",
+  "Ray29WitnessData041.lean": "040178192948f985cb2f99524817198a0c8dfb7b1a2cb8ad0e39ff469d6ff98d",
+  "Ray29WitnessData042.lean": "068a8b1213112efec4e6ec3b1085ceb46de499d1bbdf390cb8a7929859e3d16b",
+  "Ray29WitnessData043.lean": "503fc3c045cfe2bcb9d595edd6291f65a8f7673df42f4895abcb9681c4de17ee",
+  "Ray29WitnessData044.lean": "42c7ef8f8556d9d4f5acd8d8a82bbcee7c3919341a07d95e379a0139d205425d",
+  "Ray29WitnessData045.lean": "0881308f57e4a15705846be6c61108370842a0eb37a3a74f3a854ac588c3ac59",
+  "Ray29WitnessData046.lean": "b93d6d374d85223122cf0372fc26c14dc201cebeee93a98a95a76ca95bf52315",
+  "Ray29WitnessData047.lean": "7bf48ba72a972d27768fdabdad402d2f049e7e32660e76ea9fb7fb86ae1a6fd0",
+  "Ray29WitnessData048.lean": "8c78f7fb25802aa7c9528b30bbca9d580276cc0671e3af772642f282110f387b",
+  "Ray29WitnessData049.lean": "43ca343b0ea54c589de563c072e4eec6d335203e35d7baa632147b72a4dd183b",
+  "Ray29WitnessData050.lean": "4c481e049fedd078a03738a25b45ce4dea83ff97a3c2f7d3ba2af6a43b5f848e",
+  "Ray29WitnessData051.lean": "13592a25b99ad7e8220914af42b1b5d7212f41951e9589bc45404b2e7ec0f4d2",
+  "Ray29WitnessData052.lean": "d3665fba3cd8929d7911d629673c4146bbd993ed46734ea31a73ed693f8f70d5",
+  "Ray29WitnessData053.lean": "5b5eac11fa51722507121cc2b341d88f27499fa9c694a5541a75f10e5718ca68",
+  "Ray29WitnessData054.lean": "6ec40902803238d3e705b6df5b5188684b679a213e4c1d29dff300f9d877185d",
+  "Ray29WitnessData055.lean": "fac9882dc1d1cead09a8ec355e7cd92c28d3d20a5c94849ed050931f435c5feb",
+  "Ray29WitnessData056.lean": "cf073813b279ce1e8d8e5a08b674127840a87b6e3a96f6029ac84f0dfdf59816",
+  "Ray29WitnessData057.lean": "eb265831d5c2644290a2806acccf4c2984a6557c076aeb08c9d9f537b7a79968",
+  "Ray29WitnessData058.lean": "8b93dfad9ea46d655d44f2c7a29ae1ccccf5be1cbffa413d77cae49280f482cc",
+  "Ray29WitnessData059.lean": "2b45cb1a2fc28846fd6b0a671a284c39ad696bf3df0b4d89214a0bb914dcc242",
+  "Ray29WitnessData060.lean": "6076ba038330dc7b0ff623b836292b49474fdbb256d41290cd5307d5ab043090",
+  "Ray29WitnessData061.lean": "15da9cf3a148f87ef0d29c41341b26e1b66d4a06d3a7d1e4acdaf042a3d7ed28",
+  "Ray29WitnessData062.lean": "4ffc298bfcc13f6496cb8bc45704060457fdef6fc76ef87d918a661a44c33a6c",
+  "Ray29WitnessData063.lean": "f2cefb80f3384554fbcca3c34303a02db6db5bbdc7ab8bd80f83675efb1c53ec",
+  "Ray29WitnessData064.lean": "f7eafedbee2ead97301a5948d5416a75a86db944f036b9572d349852754ede6c",
+  "Ray29WitnessData065.lean": "293ade44102cd9dd1b92d686e821b6d69f3eb06a4a76e0febf0e2b209538667a",
+  "Ray29WitnessData066.lean": "848d3e5598c9d891ce4b63c5089ed6c67021783befe4447b0751163fb51ce24c",
+  "Ray29WitnessData067.lean": "d780d94745ea9a37ab412b48e8d2ea5fb33c729648b2045b4a283bb072b6bfa2",
+  "Ray29WitnessData068.lean": "6e4ea6f98ea4b485367682efc4c31651d028cb202d53671be7f164a8f7fa8040",
+  "Ray29WitnessData069.lean": "81ef9c2724a2c48dfd2d5079b6d26c3d2fe7f377cf9f6a546dc1575317c19c00",
+  "Ray29WitnessData070.lean": "49e5dd94247ada74609763ba506b4e0eaaab6b5f7a794e4e4ca45a9f7f7b303d",
+  "Ray29WitnessData071.lean": "1e401b66e3c172a0431e2c4792c09dbeb3a75a95c07f8fca62d6356d1936b88a",
+  "Ray29WitnessData072.lean": "ba4bd9bd513ba2d64363cedc5ffa00a706947869b565758babb625e13c2541fa",
+  "Ray29WitnessData073.lean": "1b33999d33dfb55b3efb939d37fc5159dc139bd3d13e08ec7419c3ac822c98d0",
+  "Ray29WitnessData074.lean": "3766a1fa4c5db23cd4ad13c3cccd4e385ab255a072fcbfc39735f13977cbbd7c",
+  "Ray29WitnessData075.lean": "4304c84f762b5ec2d1bb2f387ba99f65a9f6e31c6ae302ef756c8f3c68318ce2",
+  "Ray29WitnessData076.lean": "a143df4badeded2245c8b077c0f43969126db438e960ed094cedfd0641b0c56a",
+  "Ray29WitnessData077.lean": "4f03e070f8ddd405e4e048535442d455701c1e5ca6cd0c2ccdee25801f81101f",
+  "Ray29WitnessData078.lean": "6ef71170b04955600c98090711e3bdd17c6ce624ce62bb44757ded53999935c4",
+  "Ray29WitnessData079.lean": "3e39c1f34a1a4ddfb808c9aa8798e260bd619ae5f8603181c845e0193f40f8ce",
+  "Ray29WitnessData080.lean": "1a7f96b2b4a1863db60ab5446a306410affcbac487c3ca60024c327cd083c33b",
+  "Ray29WitnessData081.lean": "f6e12104bbde3e9fc3e6068925f8aaeac8838b42b6089943f31f2ac9fee1b557",
+  "Ray29WitnessData082.lean": "b88c8ea5eeba9d292fce2bd22133ac1438f4c0e2159d2f85c7914df54eb64e9d",
+  "Ray29WitnessData083.lean": "111467101df848b256c1bdfbdc7232f7b2e34c531daea249e8bfd77815db69bc",
+  "Ray29WitnessData084.lean": "42cf1b46f2f2c43d0a0aa62dcea623689fb7e0777dd0b3bf4a325e80a61ccf34",
+  "Ray29WitnessData085.lean": "343460c3f9a95d94c36ec0c1e9d55cd836f5099f8c0f26b49d86bb09f3a998ac",
+  "Ray29WitnessData086.lean": "651abc51df0f82fc00e724541ed562d494cd3d1962b91b651c7d4f234124402f",
+  "Ray29WitnessData087.lean": "db69d268b5549f853cf506e5fa70281bc0252bcae4e998e5ca8d1f2d43c3765d",
+  "Ray29WitnessData088.lean": "c5fec3de2749237c4e38a163813820ad33fff5f4c106531af5e0868f320c495e",
+  "Ray29WitnessData089.lean": "c17f2dab3bb7bfffc2979cfd27aa52204824ab12f075c41ce263b7defbea8e78",
+  "Ray29WitnessData090.lean": "f4aab7f7b5e8a6811bf2b0980d20623e03b4aa47c8d36263a74d391d03f7e7d2",
+  "Ray29WitnessData091.lean": "d9760994953c1e1d24867a42ba70c7feb3c5e23d9f50d67562dd4bf57554ff4d",
+  "Ray29WitnessData092.lean": "7135f224cb9a75b0da2646806df21d2c13675312954298ef4b97ddf4854e8fb1",
+  "Ray29WitnessData093.lean": "edfcde56d8a437bb9974d845e4e48a45146805f51b6777b430932590075fb494",
+  "Ray29WitnessData094.lean": "e6a7aca3b6c1c8799ed42f77001fee6f8e799ffd7967cdcd4085e0eb37e9189f",
+  "Ray29WitnessData095.lean": "64d4de86b761700a69b3cda4db804efda4ef969ca00f0ef94ff3b1431242b846",
+  "Ray29WitnessData096.lean": "f4f814b6d38772a06be562c16ef19a1c8508023dc7c8bd180592bce7a6d61e7e",
+  "Ray29WitnessData097.lean": "9882d9c186545514e0418dc6af4b367abe81e0488af6c8312e63474e6fbf9c91",
+  "Ray29WitnessData098.lean": "91c5e25eb779b486285d67d8b1d13e1ee5bcdca6b336494be734d08676b78b9c",
+  "Ray29WitnessData099.lean": "3461b0b4b0d113ed06f45594f9617bf0a2c8c6c960cc0cc8df16c2fc66c9d716",
+  "Ray29WitnessData100.lean": "6474000cb8abf8820dca50fbe6875b7f67dc7a47a098bb78c627552a44bd61fd",
+  "Ray29WitnessData101.lean": "a8e24e115feccd787715fcbdcc515bcfc71382bda64959627e707a1fb9acb39b",
+  "Ray29WitnessData102.lean": "0ab2a1fc333b1111f1a73eeab060041cace4ec9b23e3a96bd1a42d5bc20e070c",
+  "Ray29WitnessData103.lean": "ce74d3d16ef17f4058cd0ffd701eb5513bdeb2f64520d71e45d287f29e89fd8d",
+  "Ray29WitnessData104.lean": "cf82dbc42f84191ff08f7e2695f4b401383e8320e9fc1713828446c0b715c752",
+  "Ray29WitnessData105.lean": "13138dd7113edd31b36a009e11ed0b334da932af802117680ad158e365345386",
+  "Ray29WitnessData106.lean": "81f502962ac6f3946700bae61190ad62705914afa15692c600451e4a74375dc9",
+  "Ray29WitnessData107.lean": "083116269e9a24cb6939302a960713bdd1e961d887b49b342c8ba7b8a31a9865",
+  "Ray29WitnessData108.lean": "5db7e15d8a3459e0ce893207a56e2b3f03285e7a8b2565155e802b1d8e75042c",
+  "Ray29WitnessData109.lean": "c5d212d210ae4340c9b3f44f7f72249e007dc4e1beb85cf855440bdfb734c8f6",
+  "Ray29WitnessData110.lean": "3db1adb2a81e22deb85818d65a613c2ecc42c9a6b44aa67539dc78068b28cebe",
+  "Ray29WitnessData111.lean": "6610554df4fd0efdf04c9df062c5a5a2ef285b22e87f8d873bdf981fa453488d",
+  "Ray29WitnessData112.lean": "cf854c810e559a43c179729e16dc414614faf65431b3eb2e1db4a864daa2aa25",
+  "Ray29WitnessData113.lean": "2f10d31d988169e6cd6ca4f0ab793d5c6b4eb026133e1265a05e615f91e43f33",
+  "Ray29WitnessData114.lean": "01910df6064abfdc2cbc6763be4d6a2eb1875c9ff9b01ba43a0e8d333ea22cab",
+  "Ray29WitnessData115.lean": "0f08cd2b2945303eb04e62b6c3d0ba0162ecf65c80dd92aa4d7fd1fe1c0540e0",
+  "Ray29WitnessData116.lean": "c7aab4346bf0845c5824907aa974b425557d3bcf387c62fd889ddbd9ef53db31",
+  "Ray29WitnessData117.lean": "9c606cb4e1dbc8c15413243d87dfa6ded9dff75dc77691d552f69b445267d384",
+  "Ray29WitnessData118.lean": "0ad0f0ea5dc45c80c7203eeb6b3a38c879ea35543d9b75623352759cd00db80c",
+  "Ray29WitnessData119.lean": "da83a99b1c75c4042551c4f3249c7d7c86b243d0162b6d9003332f2e8c9da71f",
+  "Ray29WitnessData120.lean": "c84aeae5b855e76e025193d7675b35c6a8d9839129a9a1dbc4cb7c7d64460ce0",
+  "Ray29WitnessData121.lean": "91414a6f979e9c84700e58c520385c32255d534c65ffb2ecb9cfac13c2b19f92",
+  "Ray29WitnessData122.lean": "6dd73e591dc88aee52b6239fa9ed55874e589dc65a1bb143e63d5ba56e163bec",
+  "Ray29WitnessData123.lean": "e7d20c9434c524486a051bbc74bc7320a3edaaf4ab79bfcd31ba095123d8341a",
+  "Ray29WitnessData124.lean": "7c17eba8542286cdc7a7b99368faea5622f576eb7ca907a67012f4796558cc2f",
+  "Ray29WitnessData125.lean": "f106cbc3f17092a21d134483cf45cad267af2522cf501f2180b681863f4dc63b",
+  "Ray29WitnessData126.lean": "4707a390cf434ef7c8d97658ca0cc957b99493c6fcf290e6c0db3881ec56409f",
+  "Ray29WitnessData127.lean": "2803af3d9d3924c24630708095e609d57e31da677ac2bdfaf1954650c870bcc8",
+  "Ray29WitnessData128.lean": "e33d8670902184f070d415319b1bf60d516bb063ac7d3ff2db73f94cd1e3d3d8",
+  "Ray29WitnessData129.lean": "dca3c8d0d1f58c5d097b9724bff90200f9dc34be09ab6113390913dfc1808b77",
+  "Ray29WitnessData130.lean": "d181147edbde4ad3d903938d178b9db0ccf67dfadab57c774fe68d99d828b36f",
+  "Ray29WitnessData131.lean": "da00bce78bdf3a2309548dc49e3337a9b3b33220fec3690106d6145bd3872933",
+  "Ray29WitnessData132.lean": "54da1d6a66f280103ed603af8badef36d8f0630dadead7b1fde7cf0b456bf4b4",
+  "Ray29WitnessData133.lean": "33febc42d22599991a9905958ee9c8926832162b4b6af9570ec4fd55be354889",
+  "Ray29WitnessData134.lean": "fd76785669548fc25344b1d86b985083d861a7f165706b683d0ef869ca5fe99c",
+  "Ray29WitnessData135.lean": "f47ef3188c3a5676cfab18cb71a879975d546397771243a0f20d9d61ff9007c8",
+  "Ray29WitnessData136.lean": "35a1c7d68c146c31d9465ec0ff3791f617a984c71993b5cb78478f5a744eff5c",
+  "Ray29WitnessData137.lean": "e6c4fc5f4b2ab4a0653097388e27a567b4b2f38e9002fef5e2f84a2bbe026f60",
+  "Ray29WitnessData138.lean": "0d0c2d3f8c416bc04a57f805e04ac36a6f6e79dd55f715507c4c3601ac214c6a",
+  "Ray29WitnessData139.lean": "169989f4b02e2e67187d009884158d9c75940c7d65cd06fa3eb1e7cfddd8f75f",
+  "Ray29WitnessData140.lean": "40c06fe419cb1a3ece2fd437b4a2df7a40db148894a8341d518cf52ca4d8977f",
+  "Ray29WitnessData141.lean": "830bbf238d801db875e4760016fe35b9c98b97eed11b787c58457f9aa00f8749",
+  "Ray29WitnessData142.lean": "db5567d43903c66c179d357ca3dae322315d3d430754171f2acd494a8ba1029c",
+  "Ray29WitnessData143.lean": "09afe333df49869dded9149af5b55a0652a9ea7c0c05a4fdf2a831c3fabc3354",
+  "Ray29WitnessData144.lean": "091066f10f9029a3e0b62397ce78486d5ad1b696b3f120406aecaee3355bafc4",
+  "Ray29WitnessData145.lean": "49cfa6dacb178a55063802b32dddcf4de6386760de7d7cae23e446862db088bb",
+  "Ray29WitnessData146.lean": "91590eb2eb1633713a15c91110619fb44dc6d3856add8856e643aaa6d59521f8",
+  "Ray29WitnessData147.lean": "0aef2c2ddf1cf5e371dd33be573b3f4cd497b889a6513a7533d45a656bda52b2",
+  "Ray29WitnessData148.lean": "6b7ca209538287db484dd6f04498844f81386327fce7cfab45e4c0028b779a60",
+  "Ray29WitnessData149.lean": "3c2fe5e6cbaf0e98aaad2ff7e2a3bf3c2661f2f1559ee61fdfb45c77bf369818",
+  "Ray29WitnessData150.lean": "92e6215ef66dffbfc34616d3237b83e336ac99b552a535406a786f664fd7b59c",
+  "Ray29WitnessData151.lean": "83dbe0bb12ae08ff4e93f9f938da9e8f028ba2f1fb56005103ddfdc6d1c262ba",
+  "Ray29WitnessData152.lean": "597e30def63052c3430ca44fee040c8142df0e150ac0160710e5d3d3add22d91",
+  "Ray29WitnessData153.lean": "26df45f79378a35a859a9efba62b6953609b9cff374725d7c3d1ee2a66c2eaae",
+  "Ray29WitnessData154.lean": "876d94eca50f4e096b041964f9aae5d6acd078243cbe8e6d9825fdac7f777cee",
+  "Ray29WitnessData155.lean": "94834fdb2e807b81ba7d9d2b37b1435173d2627d78a4acb78f357bde05b7f824",
+  "Ray29WitnessData156.lean": "686adcc22b39f7a3ff6e329e6af5cb184c19b0d6fb3b60d0edbbd727e3715b0c",
+  "Ray29WitnessData157.lean": "74b8cadafc7b158502016315f7970ad0d50e146fed214fea78c018e15c8d04c3",
+  "Ray29WitnessData158.lean": "bc612e1ba40345ce23fd6bb17d77472920316234eebb0d9f01bb7d9e3a73d719",
+  "Ray29WitnessData159.lean": "027dcdd977cb6228faa5916e4034d7ca6ebf757b55e2aa6238832010627003fd",
+  "Ray29WitnessData160.lean": "8ed8318c10630be08536afcf935d4de4383d4a8d50f290abaebf6f11144f56fa",
+  "Ray29WitnessData161.lean": "12c4feca322e5217e7a775a6b4427d8da0c078569ede0d62aa14e91f9f896f0f",
+  "Ray29WitnessData162.lean": "7081d2ec04edd99698f104db9191b0bd6c925a53ed59e3daf4683f8786be02fa",
+  "Ray29WitnessData163.lean": "56c792bd7b60c5cf807b1a6b049758521e23d91c7adc68043c29b4f61da26bfa",
+  "Ray29WitnessData164.lean": "57799bda646d9aef4ac438e2f750c79b6828c6f943f73d66faa5ea2bf1eaef00",
+  "Ray29WitnessData165.lean": "c6e0a97f99e7d76171edfb24077a26981b9fe02e98d2f344e7e0f52b577f1c96",
+  "Ray29WitnessData166.lean": "982c3e8d4d34bd97aff33b01e3067e1368dfe87040ed5d23b09503dd90c69854",
+  "Ray29WitnessData167.lean": "803524d7c9634bb759604b49331af915e4a7a7494095bea4a76f7a6cde1ef56a",
+  "Ray29WitnessData168.lean": "2c89f5e1eca7491f791ce616ca5d38aa558afac60a30c94c14f6ff4b4496c7ad",
+  "Ray29WitnessData169.lean": "8cfda76e93195c89ad984d3ced30e475f9fb72bdcf1fd2bac5e67a2d88eb5f48",
+  "Ray29WitnessData170.lean": "2223bf684f5d6e5fec036590332373760230096a8b239b49976f1bd3392d70e7",
+  "Ray29WitnessData171.lean": "ee8e8ce6086e9096ffe1d98b383de5d8e0091f76b0d7c17e315ee8419d0be149",
+  "Ray29WitnessData172.lean": "feec43c3c8fb0a922d54dcd5de22569c729f8b687175fea090a18357ffbb52de",
+  "Ray29WitnessData173.lean": "8636938cd031127c6a5f83ff24267ddabd81e14b3f69b50081d9640a2f1509cd",
+  "Ray29WitnessData174.lean": "156fc683f161c60b6a3cf5ed6e4d1d21f3ced11878173ccfda6544852d85c732",
+  "Ray29WitnessData175.lean": "52761c916fc141d17eeba22b8dc9e7533c832f1868f87057a0d60ff804604ef5",
+  "Ray29WitnessData176.lean": "ff1063cb148ccde8d4024439227def64e841fdae5284cad0985e2af048ece8b6",
+  "Ray29WitnessData177.lean": "898fcb4642916ed4db556bdc80665b40c2665ede1a5b8969b540ba6467252226",
+  "Ray29WitnessData178.lean": "ba26d32a784e62be45ceaec28d2118a98e4934f56ed3d582e416e3974b8ffce3",
+  "Ray29WitnessData179.lean": "39eb7bf27d5b08d267d33eacc312675533a75f7c13444dc19270201092563626",
+  "Ray29WitnessData180.lean": "e3c812a16be675f9fa14824fa8c5e6be13a9b6c819236f51cb768ea17cbeaf44",
+  "Ray29WitnessData181.lean": "465b1ddb7a2b0c1b422ed416299bbf1c74d15ac3596c95eb59ba3fb453cc6e02",
+  "Ray29WitnessData182.lean": "7b1f476fd26c4decb6cda7fed0f526d99353c2595a692404bc0925e30ef03d27",
+  "Ray29WitnessData183.lean": "b99829d556263f65e9deb9443e6e6478bc6a2d5130920e1137cbbeecf2cefe44",
+  "Ray29WitnessData184.lean": "5410d7bfbc5ed68a0ffda42c58d60f12cc2a7a1f0cdc0b304530b1ef246a9491",
+  "Ray29WitnessData185.lean": "3b1a5d7489d168b84de505a1d83fb2be5f394909b20d25bcbaf69171f2f43d0c",
+  "Ray29WitnessData186.lean": "efd811a7056c836f57142c2eb8d62ddb37974183dce09e07eca836193a8b8229",
+  "Ray29WitnessData187.lean": "7f72c713b3d86ae92f1fe8f215c3004f6fcf398b2b7c303d0fa1cde6bf384368",
+  "Ray29WitnessData188.lean": "2305b129da97bdc73146aaf4762dceb35f27892ef04f298c4b34f0335067262b",
+  "Ray29WitnessData189.lean": "1bcf1b8630921e74a46f485410a10abd691fd4d719a429042711f7f1080a7a1f",
+  "Ray29WitnessData190.lean": "f27b8b06d1a21e708a9d5796f5a484f2e9ac021c2bafd33d7ed9357694c4c648",
+  "Ray29WitnessData191.lean": "5aef2297a4a596b979447779a586fac25e2bdadf7ddea8f4b469e0d3c87414c7",
+  "Ray29WitnessData192.lean": "cf924ce350d8ebcdd09a1aed3bb35cf90d6b7f37974f6a4e1f3fc24ef590fb4d",
+  "Ray29WitnessData193.lean": "7b8c3fdd93f56446d226ba7ecf30c48c3d9473840e7dbf59468ee07c9673111d",
+  "Ray29WitnessData194.lean": "6fe83c6954b0e3aa2197d70732effc3ce473d8d053e07da5225bcd01497b76b5",
+  "Ray29WitnessData195.lean": "efaa69e801d0afb06bf0739cf7019022391c9d205e36a6211d5c4f17e07d0fa8",
+  "Ray29WitnessData196.lean": "2a939cddd58c114c6fe182c9a8545cc1a424d58294009dd55dbb91505db944a9",
+  "Ray29WitnessData197.lean": "339bb0379c3c0bc42bb72ec4d1a76e50ae20274b8e42d5803a99d1872480c2a3",
+  "Ray29WitnessData198.lean": "4d9fa277c8bdecc6132386d2dc9e2234eff65fa073f3f4f4d0ed96a170868c2e",
+  "Ray29WitnessData199.lean": "6381ba4211db61b088472104ff0f56790de707c8d20789764017d2bbdf8739ae",
+  "Ray29WitnessData200.lean": "829736c7da653c0ec5368706d8448d4632b75360c61ca33cc7c7dbc5dded386b",
+  "Ray29WitnessData201.lean": "f2df291939e07af51c8e79e2f354da9d1b6949dba52d2569a32f1b5677a5ae91",
+  "Ray29WitnessData202.lean": "d9027d4634560be2110ef8a40b74bd31d8afec73c9881708cfa63df550c0931a",
+  "Ray29WitnessData203.lean": "f8e49889e2993ac64039dd023d08bda4d19773ad49e655e5af9b426a05ad762a",
+  "Ray29WitnessData204.lean": "e87cdaabe8d8c823fcd90b417dd0d34d497687c6e4ae963c38198ac4d7ae6759",
+  "Ray29WitnessData205.lean": "243185bc5f9df876bdfa072d2fcbb1d85062a2f05747f0fca49f4b8cdde9bfbb",
+  "Ray29WitnessData206.lean": "e847704c5b4b882f567d50e33a4b63b8f48305f8de909b414d83a0dc73cfd4c4",
+  "Ray29WitnessData207.lean": "0f5da38d49059cd3371657e1886d2cd3dc883fc209913f5b98a1bf0270a6f30b",
+  "Ray29WitnessData208.lean": "51659e71e05a89179486f210ac598fbdcf5069be44d0aa812d9003acbd112b4d",
+  "Ray29WitnessData209.lean": "4a914b89724180bda682d6c450a58b119ef458a63ae4da0075b3dcdd6633c57a",
+  "Ray29WitnessData210.lean": "8f55184df6ccc56213fb7e532837520b6bdd33e886ce84594e03d67232c4c3f8",
+  "Ray29WitnessData211.lean": "47a752060446f686a55a6bae4890717e4570e0cbbe3fa189854f6b3d6924173b",
+  "Ray29WitnessData212.lean": "bce332ab7d422680d9de81143b71ae20e0d0bb78c8265198eaa9c79e7ce69ccc",
+  "Ray29WitnessData213.lean": "8216900687761e87d9f139fab29c134332711f72a158bdd9605370bc1217eb7a",
+  "Ray29WitnessData214.lean": "a7632f21bdf2af025756ab200be79c384db039d501738a1330c79ca7ffd90471",
+  "Ray29WitnessData215.lean": "2ea5e9184335203dc95dbc9da973a37005b859575f0d115e4d4450ca8284211f",
+  "Ray29WitnessData216.lean": "d063a1715cb5f0f23ddb0a16bc78a24cd54c0394048a0b9ee11f9167c5c92f65",
+  "Ray29WitnessData217.lean": "1effa5a952a2bb85f23063ce091d9872e85227c1df082323bb539341d0fc06f6",
+  "Ray29WitnessData218.lean": "c508ba61b1fccbb7ef47de06f9e658aeac857ebcad7efaf721ae7efd17e1ea41",
+  "Ray29WitnessData219.lean": "b9a8c946519b94c2099119d782d107df4078b75e7ec6c524881831d58660430b",
+  "Ray29WitnessData220.lean": "d677eaec288874c2e34554a631f4cb8a23c1c731db89be523c2946d0dc5f9667",
+  "Ray29WitnessData221.lean": "fabc12cc3e0a3ba36d9b6a3cb3b0cd84fe88abdbf0a0bfe542563348591f9a89",
+  "Ray29WitnessData222.lean": "c223741565a7ecc973d09335650b271147e011d2719d2a12976c357f1edcf00e",
+  "Ray29WitnessData223.lean": "2a4a4f0ec2c2c2174e9b1748e8a5fcdfc44e084723860fd4fc02c753f5e9fbea",
+  "Ray29WitnessData224.lean": "b9d3ce3e7c21da270c14b110898d07758f0a47682ae012b3ed419c0c50a5e07e",
+  "Ray29WitnessData225.lean": "6918ecbd50c7c163d5260b4e3f9eef6937ec6569cbc04ba6f0aa20600ea61bce",
+  "Ray29WitnessData226.lean": "1fdd88d4d4db987560fce200e3119a5ca41f66c3e218c3a8e62e64c96fa977e4",
+  "Ray29WitnessData227.lean": "76b112c0224b07c70864513a2cc694486af18374b00016b0ac9a6a0fca647115",
+  "Ray29WitnessData228.lean": "49f80d651e8298709172716138abed97f6e8c592626e558ac164ed168643adb0",
+  "Ray29WitnessData229.lean": "421e2c8003c36a5ce9821a70aaa6aedfcaba1bc19fe548d3353df5ad0593d3dc",
+  "Ray29WitnessData230.lean": "cabd10a38d5eaf05929db3a9ace137cf5bcfe61e9655349b408c56c121f1f44a",
+  "Ray29WitnessData231.lean": "dc3a487187fa0c81f0298bfdb690d2a0962390917c4a2cfaa64cddaae5569e4a",
+  "Ray29WitnessData232.lean": "da1e2c433e81e9ecdafe8ebf4a7554e93ef242cb155589b83f6c71b3e6449c87",
+  "Ray29WitnessData233.lean": "597445e54bf9bed6ec7b7831a80679122f186919cfe4014a0e96fc77bf6196e7",
+  "Ray29WitnessData234.lean": "9ce1a8f91c61cc50315bef32a7447753d9d7c817d3017214dc06b523563a459f",
+  "Ray29WitnessData235.lean": "37e5adc1456b8cadb95ccb78eca250c3a50df87330715ed3e0b14a417305c1f5",
+  "Ray29WitnessData236.lean": "42cbfb0c7bdb7a85cccb8fa3d908f887930f9b92f5a9f9044679a5ca385a03e7",
+  "Ray29WitnessData237.lean": "071fa4e98ed410467f2f22c95f558362f703c00edd697e3ac1ec32ce01148e8e",
+  "Ray29WitnessData238.lean": "ee56cf1455ab82ea1d19c0a311500c73afff873458f7efed3f62b26a7d48735e",
+  "Ray29WitnessData239.lean": "bac9b64bbcd2a427ce70ddffe4938eb97e43163641995ba736d7825389b19b75",
+  "Ray29WitnessData240.lean": "99cda05760926d773cce217ab5ded09711705890173c3bd913994c8a85d32a14",
+  "Ray29WitnessData241.lean": "ad1fb1c451487e5fed764c31b44691832238e1bfb5435ca6a0d6f6c22b9b9804",
+  "Ray29WitnessData242.lean": "4fa892b4b06360197073690eda200abf82e045ab1f5ef912b598a5131e64d4f7",
+  "Ray29WitnessData243.lean": "200cf81d156f93f03d143ab83377934cc2deb32e9feaa84819aeb3e0fab8e6a7",
+  "Ray29WitnessLabels.lean": "ef98f20d6081800ebd7676e17155795c53a3a719ce2ebfa3926a2415b12c6eee",
+  "Ray29WitnessRoots.lean": "96fd259ef4576bcf6fa27cdc6752586ffa6f4c1e2d0a65fa7d006634851f54fa"
+ },
+ "shard_modules": 243,
+ "shard_manifest_sha": "e76d9854f7ce878bd766bf3b7131b741826561bc9459ea959a8a43500c6856be"
+}
